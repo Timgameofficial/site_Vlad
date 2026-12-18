@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Молодіжна рада: перезавантаження — 25 слайдів | м. Верхньодніпровськ</title>
+    <style>
+        /* =========================================================================
+           1. ДИЗАЙН-ТОКЕНИ ТА 100% АВТОНОМНИЙ СТИЛЬ (БЕЗ ЗОВНІШНІХ ЗАЛЕЖНОСТЕЙ)
+           ========================================================================= */
+        :root {
+            --bg: #050811;
+            --bg-elevated: rgba(10, 15, 30, 0.92);
+            --card: rgba(255, 255, 255, 0.045);
+            --card-hover: rgba(255, 255, 255, 0.095);
+            --border: rgba(255, 255, 255, 0.12);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --indigo: #6366f1;
+            --cyan: #22d3ee;
+            --amber: #f59e0b;
+            --emerald: #10b981;
+            --rose: #f43f5e;
+            --violet: #a855f7;
+            --shadow: 0 22px 55px -20px rgba(0, 0, 0, 0.72);
+            --radius: 20px;
+        }
+        html:not(.dark) {
+            --bg: #eef2f6;
+            --bg-elevated: rgba(255, 255, 255, 0.94);
+            --card: rgba(255, 255, 255, 0.88);
+            --card-hover: rgba(255, 255, 255, 0.99);
+            --border: rgba(15, 23, 42, 0.13);
+            --text: #0f172a;
+            --text-muted: #475569;
+            --shadow: 0 18px 40px -18px rgba(15, 23, 42, 0.16);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0; padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg); color: var(--text);
+            min-height: 100vh; overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        body { display: flex; flex-direction: column; position: relative; }
+
+        /* Фонові декоративні елементи */
+        .bg-layer { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+        .bg-grid {
+            position: absolute; inset: 0;
+            background-image: linear-gradient(rgba(34,211,238,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(34,211,238,0.03) 1px, transparent 1px);
+            background-size: 46px 46px;
+        }
+        .orb {
+            position: absolute; border-radius: 50%; filter: blur(95px); opacity: 0.24;
+            animation: floatOrb 22s ease-in-out infinite alternate;
+        }
+        html:not(.dark) .orb { opacity: 0.14; }
+        .orb-1 { width: 440px; height: 440px; background: var(--indigo); top: -140px; left: -120px; }
+        .orb-2 { width: 500px; height: 500px; background: var(--cyan); bottom: -160px; right: -120px; animation-delay: -7s; }
+        .orb-3 { width: 320px; height: 320px; background: var(--violet); top: 38%; left: 42%; opacity: 0.16; animation-delay: -13s; }
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(42px, -32px) scale(1.12); }
+        }
+
+        /* CSS-конфетті */
+        #confettiLayer {
+            position: fixed; inset: 0; pointer-events: none; z-index: 120; overflow: hidden;
+        }
+        .cf-piece {
+            position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px;
+            animation: cfFall linear forwards;
+        }
+        @keyframes cfFall {
+            to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Прогрес-бар */
+        .progress-track {
+            position: fixed; top: 0; left: 0; right: 0; height: 4px;
+            background: rgba(148, 163, 184, 0.16); z-index: 60;
+        }
+        .progress-fill {
+            height: 100%; width: 4%;
+            background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--amber));
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.65);
+        }
+
+        /* Скляні картки */
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* Верхня панель керування */
+        header.topbar {
+            position: sticky; top: 0; z-index: 45;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 10px 18px;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; }
+        .brand-logo {
+            width: 38px; height: 38px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--indigo), var(--cyan));
+            color: #fff; font-weight: 900; font-size: 13px;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+            flex-shrink: 0; cursor: pointer;
+        }
+        .brand-title { font-size: 13px; font-weight: 800; line-height: 1.2; }
+        .brand-sub { font-size: 11px; color: var(--text-muted); }
+
+        .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .timer-pill {
+            display: flex; align-items: center; gap: 6px;
+            padding: 5px 10px; border-radius: 13px;
+            background: rgba(99, 102, 241, 0.14);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            font-size: 12px; font-weight: 800;
+        }
+        .global-timer {
+            font-variant-numeric: tabular-nums; font-weight: 900; font-size: 14px;
+            color: var(--cyan); min-width: 68px; text-align: center;
+        }
+        html:not(.dark) .global-timer { color: var(--indigo); }
+
+        .topbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+        /* Кнопки */
+        button {
+            font-family: inherit; cursor: pointer; border: none; outline: none;
+            transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        button:active { transform: scale(0.96); }
+        .icon-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            padding: 7px 11px; border-radius: 11px;
+            background: var(--card); color: var(--text);
+            border: 1px solid var(--border);
+            font-size: 12px; font-weight: 700;
+        }
+        .icon-btn:hover { background: var(--card-hover); border-color: rgba(34,211,238,0.5); }
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 12px 24px; border-radius: 15px;
+            background: linear-gradient(135deg, var(--indigo), var(--cyan));
+            color: #fff; font-weight: 800; font-size: 14px;
+            box-shadow: 0 12px 28px -8px rgba(99, 102, 241, 0.55);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -8px rgba(34, 211, 238, 0.55); }
+        .btn-deep {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; border-radius: 12px;
+            background: rgba(168, 85, 247, 0.16); color: var(--violet);
+            border: 1px solid rgba(168, 85, 247, 0.42);
+            font-size: 12px; font-weight: 800;
+        }
+        .btn-deep:hover { background: rgba(168, 85, 247, 0.28); }
+        .btn-mini {
+            padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 800;
+            background: var(--card); color: var(--text); border: 1px solid var(--border);
+        }
+        .btn-mini.emerald { background: var(--emerald); color: #fff; border-color: var(--emerald); }
+        .btn-mini.amber { background: var(--amber); color: #fff; border-color: var(--amber); }
+
+        /* Дека слайдів */
+        main.deck {
+            flex: 1; width: 100%; max-width: 1240px; margin: 0 auto;
+            padding: 18px 18px 94px; position: relative; z-index: 10;
+            display: flex; flex-direction: column; justify-content: center;
+        }
+        .slide {
+            display: none; flex-direction: column; gap: 15px;
+            width: 100%; animation: slideIn 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .slide.active { display: flex; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .slide-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+        .eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--cyan);
+        }
+        html:not(.dark) .eyebrow { color: var(--indigo); }
+        .slide-title {
+            margin: 4px 0 0; font-size: clamp(23px, 3.5vw, 38px);
+            font-weight: 900; line-height: 1.12; letter-spacing: -0.02em;
+        }
+        .slide-sub {
+            margin: 4px 0 0; font-size: clamp(13px, 1.35vw, 15px);
+            color: var(--text-muted); max-width: 820px; line-height: 1.5;
+        }
+        .grad-text {
+            background: linear-gradient(120deg, var(--indigo), var(--cyan), var(--amber));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+
+        /* Адаптивні сітки */
+        .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+        @media (max-width: 980px) { .grid-5, .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 640px) { .grid-5, .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } .hide-sm { display: none; } }
+
+        /* Обкладинка та фінал */
+        .hero { text-align: center; align-items: center; padding: 24px 12px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 7px 16px; border-radius: 999px;
+            background: rgba(34, 211, 238, 0.12);
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            font-size: 12px; font-weight: 800; color: var(--cyan);
+        }
+        html:not(.dark) .hero-badge { color: var(--indigo); }
+        .hero-title {
+            font-size: clamp(32px, 5.6vw, 64px);
+            font-weight: 900; line-height: 1.06; margin: 14px 0 8px; letter-spacing: -0.03em;
+        }
+        .meta-pill {
+            padding: 8px 14px; border-radius: 13px; font-size: 12px; font-weight: 700;
+            background: var(--card); border: 1px solid var(--border);
+        }
+
+        /* Шкали та повзунки */
+        .bar-track { height: 8px; border-radius: 999px; background: rgba(148,163,184,0.2); overflow: hidden; margin-top: 6px; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, var(--indigo), var(--cyan)); transition: width 0.35s ease; }
+        input[type="range"] {
+            -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
+            border-radius: 999px; background: rgba(148,163,184,0.3); outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+            background: var(--cyan); border: 2px solid #fff; cursor: pointer;
+            box-shadow: 0 0 10px rgba(34,211,238,0.6);
+        }
+
+        /* Поля вводу */
+        .field {
+            width: 100%; padding: 9px 12px; border-radius: 11px;
+            background: rgba(15, 23, 42, 0.42); color: var(--text);
+            border: 1px solid var(--border); font-family: inherit; font-size: 13px; outline: none;
+        }
+        html:not(.dark) .field { background: rgba(255,255,255,0.95); }
+        .field:focus { border-color: var(--cyan); }
+
+        /* 3D Фліп-картки */
+        .flip-wrap { perspective: 1000px; height: 176px; cursor: pointer; }
+        .flip-inner {
+            position: relative; width: 100%; height: 100%;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-wrap.flipped .flip-inner { transform: rotateY(180deg); }
+        .flip-face {
+            position: absolute; inset: 0; padding: 15px;
+            backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            display: flex; flex-direction: column; justify-content: center;
+            border-radius: var(--radius);
+        }
+        .flip-front { background: var(--card); border: 1px solid rgba(244,63,94,0.38); }
+        .flip-back {
+            background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(34,211,238,0.12));
+            border: 1px solid rgba(16,185,129,0.5);
+            transform: rotateY(180deg);
+        }
+
+        /* Вкладки та інтерактивні картки */
+        .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tab-btn {
+            padding: 9px 14px; border-radius: 11px; font-size: 12px; font-weight: 800;
+            background: var(--card); color: var(--text-muted); border: 1px solid var(--border);
+        }
+        .tab-btn.active { background: linear-gradient(135deg, var(--indigo), var(--cyan)); color: #fff; border-color: transparent; }
+
+        .idea-card {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 9px 11px; border-radius: 12px; font-size: 13px;
+            background: rgba(99, 102, 241, 0.14); border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+        .tag-badge {
+            font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+            background: rgba(34,211,238,0.18); color: var(--cyan);
+        }
+        .quiz-btn {
+            flex: 1; padding: 9px 12px; border-radius: 11px; font-weight: 800; font-size: 12px;
+            background: var(--card-hover); color: var(--text); border: 1px solid var(--border); text-align: center;
+        }
+        .quiz-btn.correct { background: rgba(16,185,129,0.22); border-color: var(--emerald); color: var(--emerald); }
+        .stake-card { padding: 14px; cursor: pointer; text-align: center; border: 1px solid var(--border); }
+        .stake-card.active { border-color: var(--cyan); background: rgba(34,211,238,0.14); transform: translateY(-2px); }
+
+        /* Нижня панель навігації */
+        footer.bottombar {
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            padding: 11px 18px;
+            background: var(--bg-elevated);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+        }
+        .dots { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: center; max-width: 64vw; }
+        .dot {
+            width: 6px; height: 6px; border-radius: 999px;
+            background: rgba(148,163,184,0.4); border: none; padding: 0; cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .dot.active { width: 18px; background: linear-gradient(90deg, var(--indigo), var(--cyan)); }
+
+        /* Модалки та дровер нотаток */
+        .modal-backdrop {
+            position: fixed; inset: 0; z-index: 80;
+            background: rgba(2,6,23,0.78); backdrop-filter: blur(10px);
+            display: none; align-items: center; justify-content: center; padding: 18px;
+        }
+        .modal-backdrop.open { display: flex; }
+        .modal-box {
+            max-width: 1020px; width: 100%; max-height: 86vh; overflow-y: auto;
+            padding: 22px; background: var(--bg-elevated);
+            border: 1px solid var(--border); border-radius: 22px;
+        }
+        .overview-item {
+            padding: 10px 12px; border-radius: 12px; text-align: left;
+            background: var(--card); border: 1px solid var(--border); color: var(--text);
+        }
+        .overview-item.active { border-color: var(--cyan); background: rgba(34,211,238,0.14); }
+
+        aside.notes-drawer {
+            position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100vw);
+            z-index: 85; background: var(--bg-elevated); backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border); padding: 20px;
+            transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+        }
+        aside.notes-drawer.open { transform: translateX(0); }
+
+        .toast {
+            position: fixed; bottom: 76px; left: 50%; transform: translateX(-50%) translateY(20px);
+            padding: 10px 18px; border-radius: 13px;
+            background: var(--emerald); color: #fff; font-weight: 800; font-size: 13px;
+            opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 130;
+            box-shadow: 0 12px 26px rgba(16,185,129,0.4);
+        }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* Панель ролей: Адмін vs Глядач, живий банер та дровер адміна */
+        .role-pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 11px; border-radius: 12px; font-size: 11px; font-weight: 900;
+            letter-spacing: 0.04em; text-transform: uppercase;
+            border: 1px solid var(--border);
+        }
+        .role-pill.admin {
+            background: rgba(245, 158, 11, 0.16);
+            border-color: rgba(245, 158, 11, 0.45);
+            color: var(--amber);
+        }
+        .role-pill.viewer {
+            background: rgba(34, 211, 238, 0.14);
+            border-color: rgba(34, 211, 238, 0.4);
+            color: var(--cyan);
+        }
+        html:not(.dark) .role-pill.viewer { color: var(--indigo); }
+        .live-banner {
+            position: relative; z-index: 35;
+            max-width: 1240px; width: calc(100% - 36px); margin: 12px auto 0;
+            padding: 12px 16px; border-radius: 16px;
+            background: linear-gradient(120deg, rgba(99, 102, 241, 0.2), rgba(34, 211, 238, 0.16));
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            display: none; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .live-banner.show { display: flex; }
+        .viewer-sync-bar {
+            display: none; align-items: center; justify-content: space-between; gap: 10px;
+            padding: 10px 14px; border-radius: 14px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            font-size: 13px; font-weight: 700; flex-wrap: wrap;
+        }
+        .viewer-sync-bar.show { display: flex; }
+        aside.admin-drawer {
+            position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100vw);
+            z-index: 90; background: var(--bg-elevated); backdrop-filter: blur(22px);
+            border-left: 1px solid var(--border); padding: 20px;
+            transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+        }
+        aside.admin-drawer.open { transform: translateX(0); }
+        .admin-section { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+        .admin-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .slide-vis-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 7px 10px; border-radius: 10px; font-size: 12px;
+            background: var(--card); border: 1px solid var(--border);
+        }
+        .poll-option-btn {
+            width: 100%; padding: 10px 12px; border-radius: 12px; text-align: left;
+            background: var(--card); color: var(--text); border: 1px solid var(--border);
+            font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+        }
+        .poll-option-btn.selected {
+            border-color: var(--cyan); background: rgba(34, 211, 238, 0.16);
+        }
+        body.role-viewer .admin-only { display: none !important; }
+
+        /* Тренінговий інструментарій: картки вправ, дебати та пітч */
+        .drill-card {
+            padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+            border-top: 4px solid var(--cyan);
+        }
+        .drill-badge {
+            display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px;
+            border-radius: 999px; font-size: 11px; font-weight: 800;
+            background: rgba(34, 211, 238, 0.14); color: var(--cyan);
+        }
+        .stance-pill {
+            padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 900;
+            text-transform: uppercase; letter-spacing: 0.04em;
+        }
+        .stance-for { background: rgba(16, 185, 129, 0.2); color: var(--emerald); }
+        .stance-against { background: rgba(244, 63, 94, 0.2); color: var(--rose); }
+        .stance-mod { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+    </style>
+</head>
+<body>
+    <div class="bg-layer">
+        <div class="bg-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div id="confettiLayer"></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <!-- ВЕРХНЯ ПАНЕЛЬ КЕРУВАННЯ -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-logo" onclick="fireConfetti()" title="Святковий залп!">МР</div>
+            <div>
+                <div class="brand-title">МР Верхньодніпровськ · 25 слайдів</div>
+                <div class="brand-sub">Тренінг-перезавантаження · 00:00–01:30</div>
+            </div>
+        </div>
+
+        <div class="hud-group">
+            <span class="role-pill viewer" id="roleBadge" title="Поточна роль">
+                <span id="syncDot" style="width:7px;height:7px;border-radius:50%;background:var(--emerald);display:inline-block;"></span>
+                <span id="roleLabel">РЕЖИМ ГЛЯДАЧА</span>
+            </span>
+            <div class="timer-pill" title="Глобальний таймер тренінгу (90 хв)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <span class="global-timer" id="globalTimer">01:30:00</span>
+                <button class="btn-mini emerald admin-only" onclick="adminControlTimer('start')">▶</button>
+                <button class="btn-mini amber admin-only" onclick="adminControlTimer('pause')">⏸</button>
+                <button class="btn-mini admin-only" onclick="adminControlTimer('reset')">↺</button>
+            </div>
+        </div>
+
+        <div class="topbar-actions">
+            <span class="icon-btn" id="slideCounter">1 / 25</span>
+            <button class="btn-deep" id="adminDrawerBtn" onclick="openAdminOrLogin()" style="display:none;">🛠 Панель Адміна</button>
+            <button class="icon-btn" id="roleSwitchBtn" onclick="handleRoleButtonClick()">🔐 Увійти як Адмін</button>
+            <button class="icon-btn" onclick="toggleOverview()" title="Сітка слайдів (G)">⊞ <span class="hide-sm">G</span></button>
+            <button class="icon-btn admin-only" onclick="toggleNotes()" title="Нотатки тренера (N)">📝 <span class="hide-sm">N</span></button>
+            <button class="icon-btn" onclick="toggleFullscreen()" title="На весь екран (F)">⛶ <span class="hide-sm">F</span></button>
+            <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Тема">☀️</button>
+        </div>
+    </header>
+
+    <!-- ЖИВЕ ОГОЛОШЕННЯ ВІД ВЕДУЧОГО -->
+    <div class="live-banner" id="liveBanner">
+        <div>
+            <div style="font-size:10px;font-weight:900;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">📢 Оголошення ведучого</div>
+            <div id="liveBannerText" style="font-size:14px;font-weight:700;margin-top:2px;"></div>
+        </div>
+        <button class="btn-mini admin-only" onclick="clearLiveAnnouncement()">✕ Очистити</button>
+    </div>
+
+    <!-- 25 СЛАЙДІВ -->
+    <main class="deck">
+        <div class="viewer-sync-bar" id="viewerSyncBar">
+            <span id="viewerSyncText">Ведучий зараз на слайді №1 · Синхронізація увімкнена</span>
+            <button class="btn-mini amber" id="syncToLeadBtn" onclick="syncViewerToLeader()" style="display:none;">⇄ Перейти на слайд ведучого</button>
+        </div>
+
+        <!-- 1. [00:00–00:05] ОБКЛАДИНКА -->
+        <section class="slide active hero" data-title="00:00 Обкладинка">
+            <span class="hero-badge">🚀 Молодіжна рада при виконкомі Верхньодніпровської міської ради</span>
+            <h1 class="hero-title">Молодіжна рада:<br><span class="grad-text">перезавантаження</span></h1>
+            <p class="slide-sub" style="text-align:center;margin:0 auto;">
+                Реформування та підвищення ефективності роботи ради — 90-хвилинний інтерактивний тренінг для команди м. Верхньодніпровськ.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 22px;">
+                <span class="meta-pill">⏱ Таймінг 00:00–01:30</span>
+                <span class="meta-pill">📊 25 інтерактивних слайдів</span>
+                <span class="meta-pill">🏛 Запуск: березень 2026</span>
+                <span class="meta-pill">💾 Автозбереження + .txt звіт</span>
+            </div>
+            <button class="btn-primary" style="font-size:16px;padding:14px 30px;" onclick="startGlobalTimer(); nextSlide();">▶ Почати тренінг</button>
+        </section>
+
+        <!-- 2. [00:05–00:10] КРИГОЛАМ «БАРОМЕТР ЕНЕРГІЇ ТА ГОТОВНОСТІ ДО ЗМІН» -->
+        <section class="slide" data-title="00:05 Барометр енергії">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">00:05–00:10 · Криголам</span>
+                    <h2 class="slide-title">Барометр енергії та готовності до змін</h2>
+                    <p class="slide-sub">Оцініть свій поточний заряд та готовність до перезавантаження від 1 до 5.</p>
+                </div>
+                <div class="glass" style="padding:10px 18px;font-weight:900;">Середня: <span id="energyAvg" style="color:var(--cyan);">0.0</span> / 5</div>
+            </div>
+            <div class="grid-5" id="energyGrid"></div>
+            <div class="glass" style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+                    <span>Пульс готовності команди (<span id="energyTotal">0</span> голосів)</span>
+                    <span id="energyEmoji" style="font-size:18px;">⚡</span>
+                </div>
+                <div class="bar-track" style="height:12px;"><div id="energyBar" class="bar-fill" style="width:0%;"></div></div>
+            </div>
+        </section>
+
+        <!-- 3. [00:10–00:15] ДІАГНОСТИКА СТАРТУ ТА ВІКТОРИНА «ПРАВДА / МІФ» -->
+        <section class="slide" data-title="00:10 Діагностика і Правда/Міф">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">00:10–00:15 · Діагностика старту</span>
+                    <h2 class="slide-title">Старт ради (березень 2026) та «Правда / Міф»</h2>
+                    <p class="slide-sub">Установче засідання — 12.03.2026, склад затверджено рішенням виконкому № 85 від 18.03.2026 (керівництво: Павло Москаленко, Катерина Алмазова, Вікторія Жила).</p>
+                </div>
+                <button class="btn-deep" onclick="openDeep('start')">🔍 Деталі старту</button>
+            </div>
+            <div class="grid-2" id="quizGrid"></div>
+        </section>
+
+        <!-- 4. [00:15–00:20] «РЕЖИМ ДОПИТЛИВОГО»: ПРАВОВА РАМКА ТА РЕГЛАМЕНТ -->
+        <section class="slide" data-title="00:15 Режим допитливого">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">00:15–00:20 · Правова рамка</span>
+                    <h2 class="slide-title">Режим допитливого: статус, регламент і протоколи</h2>
+                    <p class="slide-sub">Як консультативно-дорадчому органу при виконкомі перетворювати пропозиції на реальні рішення.</p>
+                </div>
+                <button class="btn-deep" onclick="openDeep('law')">🔍 Копнути глибше</button>
+            </div>
+            <div class="grid-3">
+                <div class="glass" style="padding:18px;border-top:4px solid var(--indigo);">
+                    <h3 style="margin:0 0 8px;">⚖️ Статус і повноваження</h3>
+                    <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Діяльність ґрунтується на Законі про молодіжну політику, Положенні про МР та рішеннях виконкому Верхньодніпровської міської ради.</p>
+                </div>
+                <div class="glass" style="padding:18px;border-top:4px solid var(--cyan);">
+                    <h3 style="margin:0 0 8px;">📋 Регламент і протоколи</h3>
+                    <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Чіткий кворум, публічна адженда заздалегідь, фіксація голосувань, відповідальних і строків у протоколі.</p>
+                </div>
+                <div class="glass" style="padding:18px;border-top:4px solid var(--emerald);">
+                    <h3 style="margin:0 0 8px;">🎯 Відповідальність за вплив</h3>
+                    <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Сила дорадчого органу — в обґрунтованих аналітичних записках, опитуваннях молоді та моніторингу програм.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. [00:20–00:24] ЕКОСИСТЕМА ГРОМАДИ: РОЗМЕЖУВАННЯ РОЛЕЙ -->
+        <section class="slide" data-title="00:20 Екосистема громади">
+            <div>
+                <span class="eyebrow">00:20–00:24 · Архітектура співпраці</span>
+                <h2 class="slide-title">Екосистема Верхньодніпровська: хто за що відповідає</h2>
+                <p class="slide-sub">Чітке розмежування ролей знімає дублювання і підсилює кожну ланку.</p>
+            </div>
+            <div class="grid-4">
+                <div class="glass" style="padding:16px;border-top:4px solid var(--cyan);">
+                    <div style="font-size:11px;font-weight:900;color:var(--cyan);">ГОЛОС І ПОЛІТИКА</div>
+                    <h3 style="margin:6px 0;">Молодіжна рада</h3>
+                    <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">Представництво молоді, опитування, пропозиції до рішень і програм громади, мобілізація однолітків.</p>
+                </div>
+                <div class="glass" style="padding:16px;border-top:4px solid var(--indigo);">
+                    <div style="font-size:11px;font-weight:900;color:var(--indigo);">ПРОСТІР І ПОДІЇ</div>
+                    <h3 style="margin:6px 0;">Молодіжний центр</h3>
+                    <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">КУ «Молодіжний центр відкритих можливостей» (пл. Олександра Поля, 3, 2 пов.) — простір, події, неформальна освіта.</p>
+                </div>
+                <div class="glass" style="padding:16px;border-top:4px solid var(--amber);">
+                    <div style="font-size:11px;font-weight:900;color:var(--amber);">КАР’ЄРА І СУПРОВІД</div>
+                    <h3 style="margin:6px 0;">«Молодіжне вікно»</h3>
+                    <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">Консультування, кар’єрні можливості, підтримка розвитку та працевлаштування молоді в громаді.</p>
+                </div>
+                <div class="glass" style="padding:16px;border-top:4px solid var(--emerald);">
+                    <div style="font-size:11px;font-weight:900;color:var(--emerald);">РІШЕННЯ І РЕСУРСИ</div>
+                    <h3 style="margin:6px 0;">Виконком міськради</h3>
+                    <p style="margin:0;font-size:12px;color:var(--text-muted);line-height:1.5;">Управлінські рішення, цільові програми (зокрема горизонт 2027–2031), інституційна підтримка.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. [00:24–00:28] ІНТЕРАКТИВНА МАПА СТЕЙКХОЛДЕРІВ ВЕРХНЬОДНІПРОВСЬКА -->
+        <section class="slide" data-title="00:24 Мапа стейкхолдерів">
+            <div>
+                <span class="eyebrow">00:24–00:28 · Кола впливу</span>
+                <h2 class="slide-title">Інтерактивна мапа стейкхолдерів Верхньодніпровська</h2>
+                <p class="slide-sub">Натисніть на коло впливу, щоб побачити цінність і перший крок взаємодії.</p>
+            </div>
+            <div class="grid-5" id="stakeGrid"></div>
+            <div class="glass" style="padding:20px;" id="stakeDetail"></div>
+        </section>
+
+        <!-- 7. [00:28–00:32] РАДАРНА ДІАГРАМА «КОЛЕСО ЕФЕКТИВНОСТІ РАДИ» -->
+        <section class="slide" data-title="00:28 Колесо ефективності">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">00:28–00:32 · Самооцінка на Canvas</span>
+                    <h2 class="slide-title">Колесо ефективності ради</h2>
+                    <p class="slide-sub">Оцініть 6 ключових напрямів роботи ради від 1 до 10.</p>
+                </div>
+                <div class="glass" style="padding:8px 16px;font-weight:900;">Середній бал: <span id="radarAvg" style="color:var(--cyan);">5.3</span></div>
+            </div>
+            <div class="grid-2" style="align-items:center;">
+                <div class="glass" style="padding:18px;" id="radarSliders"></div>
+                <div class="glass" style="padding:18px;text-align:center;">
+                    <canvas id="radarCanvas" style="max-width:340px;width:100%;height:auto;margin:0 auto;display:block;"></canvas>
+                    <div id="radarDiag" style="margin-top:8px;font-size:13px;color:var(--text-muted);"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. [00:32–00:36] «ПАРЛАМЕНТ VS ПРОЄКТНА ЛАБОРАТОРІЯ» -->
+        <section class="slide" data-title="00:32 Парламент vs Лабораторія">
+            <div>
+                <span class="eyebrow">00:32–00:36 · Трансформація культури</span>
+                <h2 class="slide-title">«Парламент» vs «Проєктна лабораторія»</h2>
+                <p class="slide-sub">Перемикайте критерії, щоб зафіксувати перехід до сучасної динаміки роботи.</p>
+            </div>
+            <div class="tabs" id="compareTabs"></div>
+            <div class="grid-2" id="compareContent"></div>
+        </section>
+
+        <!-- 9. [00:36–00:40] ПАСТКИ ВИГОРАННЯ ТА ФОРМАЛІЗМУ (3D ФЛІП-КАРТКИ) -->
+        <section class="slide" data-title="00:36 Пастки вигорання">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">00:36–00:40 · Стійкість команди</span>
+                    <h2 class="slide-title">Пастки вигорання та формалізму</h2>
+                    <p class="slide-sub">Клікніть по картці, щоб відкрити практичний антидот.</p>
+                </div>
+                <button class="btn-deep" onclick="openDeep('burnout')">🔍 Антивигорання</button>
+            </div>
+            <div class="grid-3" id="flipGrid"></div>
+        </section>
+
+        <!-- 10. [00:40–00:44] СИМУЛЯТОР ЗАСІДАННЯ «УХВАЛІМО РІШЕННЯ!» -->
+        <section class="slide" data-title="00:40 Симулятор засідання">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">00:40–00:44 · Управлінська гра</span>
+                    <h2 class="slide-title">Симулятор засідання «Ухвалімо рішення!»</h2>
+                    <p class="slide-sub">3 кейси Верхньодніпровської громади: стежте за шкалами довіри та енергії.</p>
+                </div>
+                <button class="icon-btn" onclick="resetSim()">↺ Скинути кейси</button>
+            </div>
+            <div class="grid-3">
+                <div class="glass" style="padding:12px 16px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>🏛 Довіра влади</span><span id="simGovV">50%</span></div>
+                    <div class="bar-track"><div id="simGovB" class="bar-fill" style="width:50%;"></div></div>
+                </div>
+                <div class="glass" style="padding:12px 16px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>🔥 Довіра молоді</span><span id="simYouthV">50%</span></div>
+                    <div class="bar-track"><div id="simYouthB" class="bar-fill" style="width:50%;background:linear-gradient(90deg,var(--amber),var(--emerald));"></div></div>
+                </div>
+                <div class="glass" style="padding:12px 16px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;"><span>⚡ Енергія команди</span><span id="simEnergyV">50%</span></div>
+                    <div class="bar-track"><div id="simEnergyB" class="bar-fill" style="width:50%;background:linear-gradient(90deg,var(--violet),var(--cyan));"></div></div>
+                </div>
+            </div>
+            <div class="grid-3" id="simGrid"></div>
+        </section>
+
+        <!-- 11. [00:44–00:48] КОНСТРУКТОР РОЛЕЙ І КОМІТЕТІВ -->
+        <section class="slide" data-title="00:44 Ролі і комітети">
+            <div>
+                <span class="eyebrow">00:44–00:48 · Командна відповідальність</span>
+                <h2 class="slide-title">Конструктор ролей та робочих груп</h2>
+                <p class="slide-sub">Закріпіть відповідальних за 6 ролями/комітетами — дані зберігаються у браузері та звіті.</p>
+            </div>
+            <div class="grid-3" id="rolesGrid"></div>
+        </section>
+
+        <!-- 12. [00:48–00:52] ПРАВИЛО ОДНОГО РЕЗУЛЬТАТУ ТА ДИСЦИПЛІНА ЗАСІДАНЬ -->
+        <section class="slide" data-title="00:48 Дисципліна засідань">
+            <div>
+                <span class="eyebrow">00:48–00:52 · Організаційна гігієна</span>
+                <h2 class="slide-title">Правило одного результату та дисципліна засідань</h2>
+                <p class="slide-sub">Жодного засідання без конкретного рішення, власника і дедлайну.</p>
+            </div>
+            <div class="grid-4">
+                <div class="glass" style="padding:16px;"><div style="font-weight:900;color:var(--cyan);">01 · Адженда за 48 год</div><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Теми, мета зустрічі та матеріали надіслані заздалегідь.</p></div>
+                <div class="glass" style="padding:16px;"><div style="font-weight:900;color:var(--indigo);">02 · Таймбоксинг</div><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Чіткі часові слоти на виступи й дискусію — без затягувань.</p></div>
+                <div class="glass" style="padding:16px;"><div style="font-weight:900;color:var(--amber);">03 · Короткий протокол</div><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Ухвалені рішення, хто відповідає і до якої дати виконує.</p></div>
+                <div class="glass" style="padding:16px;"><div style="font-weight:900;color:var(--emerald);">04 · 1 результат</div><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Наприкінці кожної зустрічі фіксуємо головний вихідний продукт.</p></div>
+            </div>
+        </section>
+
+        <!-- 13. [00:52–00:56] ДОСЛІДЖЕННЯ ПОТРЕБ «ПУЛЬС МОЛОДІ ВЕРХНЬОДНІПРОВСЬКА» -->
+        <section class="slide" data-title="00:52 Пульс молоді">
+            <div>
+                <span class="eyebrow">00:52–00:56 · Дані замість здогадок</span>
+                <h2 class="slide-title">Як запустити «Пульс молоді Верхньодніпровська» без бюджету</h2>
+                <p class="slide-sub">Коротке опитування на 5 запитань дасть реальну картину потреб учнів, студентів і працюючої молоді.</p>
+            </div>
+            <div class="grid-3">
+                <div class="glass" style="padding:16px;"><strong>1. 5 коротких питань</strong><p style="font-size:13px;color:var(--text-muted);margin:6px 0 0;">Дозвілля, кар’єра/підробіток, простори, інформація, 1 головна ідея для громади.</p></div>
+                <div class="glass" style="padding:16px;"><strong>2. Безкоштовні канали</strong><p style="font-size:13px;color:var(--text-muted);margin:6px 0 0;">QR-код у молодіжному просторі, шкільні чати, Telegram/Instagram, локальні спільноти.</p></div>
+                <div class="glass" style="padding:16px;"><strong>3. Публічний підсумок</strong><p style="font-size:13px;color:var(--text-muted);margin:6px 0 0;">Показати молоді 3 головні висновки й першу дію ради за їхнім запитом.</p></div>
+            </div>
+        </section>
+
+        <!-- 14. [00:56–01:00] ВОРКШОП «ВИКЛИКИ ВЕРХНЬОДНІПРОВСЬКА» (ТАЙМЕР 15:00) -->
+        <section class="slide" data-title="00:56 Воркшоп 15:00">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">00:56–01:00 · Практичний воркшоп</span>
+                    <h2 class="slide-title">Виклики Верхньодніпровська</h2>
+                </div>
+                <div class="glass" style="padding:8px 14px;display:flex;align-items:center;gap:8px;border-color:rgba(245,158,11,0.45);">
+                    <span id="wsTimer" style="font-size:20px;font-weight:900;color:var(--amber);font-variant-numeric:tabular-nums;">15:00</span>
+                    <button class="btn-mini emerald" onclick="startWsTimer()">▶</button>
+                    <button class="btn-mini amber" onclick="pauseWsTimer()">⏸</button>
+                    <button class="btn-mini" onclick="setWsTime(900)">15:00</button>
+                    <button class="btn-mini" onclick="setWsTime(600)">10:00</button>
+                </div>
+            </div>
+            <div class="glass" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="wsInput" class="field" style="flex:2;min-width:210px;" placeholder="Додайте ініціативу або виклик для Верхньодніпровська..." onkeydown="if(event.key==='Enter') addWsIdea()">
+                <select id="wsTag" class="field" style="flex:1;min-width:140px;">
+                    <option value="Кар'єра">💼 Кар'єра</option>
+                    <option value="Дозвілля">🎉 Дозвілля</option>
+                    <option value="Освіта">📚 Освіта</option>
+                    <option value="Громада">🏛 Громада</option>
+                    <option value="Еко">🌿 Еко</option>
+                </select>
+                <button class="btn-primary" style="padding:9px 18px;font-size:13px;" onclick="addWsIdea()">+ Додати</button>
+            </div>
+            <div class="grid-2" id="wsList"></div>
+        </section>
+
+        <!-- 15. [01:00–01:04] МАТРИЦЯ ПРІОРИТЕТІВ «ЕФЕКТ VS ЗУСИЛЛЯ» -->
+        <section class="slide" data-title="01:00 Матриця пріоритетів">
+            <div>
+                <span class="eyebrow">01:00–01:04 · Фокус на важливе</span>
+                <h2 class="slide-title">Матриця пріоритетів «Ефект vs Зусилля»</h2>
+                <p class="slide-sub">Розподіляйте задачі по 4 квадрантах і переносьте швидкі ініціативи у «Швидкі перемоги».</p>
+            </div>
+            <div class="glass" style="padding:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="mxInput" class="field" style="flex:2;min-width:210px;" placeholder="Нова задача або ініціатива..." onkeydown="if(event.key==='Enter') addMxItem()">
+                <select id="mxQuad" class="field" style="flex:1;min-width:190px;">
+                    <option value="q1">⚡ Швидкі перемоги (високий ефект, малі зусилля)</option>
+                    <option value="q2">🚀 Стратегічні проєкти (високий ефект, великі зусилля)</option>
+                    <option value="q3">🔁 Заповнювачі (низький ефект, малі зусилля)</option>
+                    <option value="q4">🧊 Відкласти (низький ефект, великі зусилля)</option>
+                </select>
+                <button class="btn-primary" style="padding:9px 18px;font-size:13px;" onclick="addMxItem()">+ Додати</button>
+            </div>
+            <div class="grid-2" id="mxGrid"></div>
+        </section>
+
+        <!-- 16. [01:04–01:08] ПРОЄКТНИЙ ЦИКЛ: ВІД ІДЕЇ ДО ВИМІРНОГО РЕЗУЛЬТАТУ -->
+        <section class="slide" data-title="01:04 Проєктний цикл">
+            <div>
+                <span class="eyebrow">01:04–01:08 · Від ідеї до практики</span>
+                <h2 class="slide-title">Проєктний цикл: від «ідеї на папері» до результату</h2>
+                <p class="slide-sub">5 кроків, які перетворюють задум на вимірну користь у громаді.</p>
+            </div>
+            <div class="grid-5">
+                <div class="glass" style="padding:14px;"><strong>1. Запит</strong><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Яку реальну проблему молоді вирішуємо?</p></div>
+                <div class="glass" style="padding:14px;"><strong>2. Міні-план</strong><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Мета, дати, відповідальні, бюджет.</p></div>
+                <div class="glass" style="padding:14px;"><strong>3. Партнери</strong><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Хто підсилить простір, експертизу чи ресурси?</p></div>
+                <div class="glass" style="padding:14px;"><strong>4. Реалізація</strong><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Чітке виконання та швидкий комунікаційний супровід.</p></div>
+                <div class="glass" style="padding:14px;"><strong>5. Метрики</strong><p style="font-size:12px;color:var(--text-muted);margin:6px 0 0;">Учасники, відгуки, ухвалені рішення або зміни.</p></div>
+            </div>
+        </section>
+
+        <!-- 17. [01:08–01:12] КАЛЬКУЛЯТОР МІНІ-БЮДЖЕТУ ПРОЄКТУ -->
+        <section class="slide" data-title="01:08 Міні-бюджет">
+            <div class="slide-head">
+                <div>
+                    <span class="eyebrow">01:08–01:12 · Ресурси та партнерства</span>
+                    <h2 class="slide-title">Калькулятор міні-бюджету проєкту</h2>
+                    <p class="slide-sub">Розрахуйте витрати та спонсорську/грантову підтримку.</p>
+                </div>
+                <button class="btn-deep" onclick="openDeep('grants')">🔍 Де брати ресурси?</button>
+            </div>
+            <div class="grid-2">
+                <div class="glass" style="padding:18px;display:flex;flex-direction:column;gap:10px;" id="budgetInputs"></div>
+                <div class="glass" style="padding:20px;display:flex;flex-direction:column;justify-content:center;gap:12px;">
+                    <div style="display:flex;justify-content:space-between;font-size:15px;"><span>Разом витрат:</span><strong id="bTotal">0 грн</strong></div>
+                    <div style="display:flex;justify-content:space-between;font-size:15px;color:var(--emerald);"><span>Партнери / грант:</span><strong id="bSpon">0 грн</strong></div>
+                    <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;justify-content:space-between;font-size:22px;font-weight:900;">
+                        <span>Потрібно знайти:</span>
+                        <span id="bNeed" style="color:var(--cyan);">0 грн</span>
+                    </div>
+                    <div class="bar-track" style="height:10px;"><div id="bBar" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--emerald),var(--cyan));"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 18. [01:12–01:16] ГЕНЕРАТОР ПОСТА / АНОНСУ У 3 ТОНАХ -->
+        <section class="slide" data-title="01:12 Генератор поста">
+            <div>
+                <span class="eyebrow">01:12–01:16 · Комунікації та бренд</span>
+                <h2 class="slide-title">Генератор анонсу / поста у 3 тонах</h2>
+                <p class="slide-sub">Оберіть подію, тон (Офіційно / Драйвово / Мемно) і скопіюйте готовий текст.</p>
+            </div>
+            <div class="grid-2">
+                <div class="glass" style="padding:18px;display:flex;flex-direction:column;gap:12px;">
+                    <div>
+                        <label style="font-size:12px;font-weight:800;display:block;margin-bottom:5px;">Подія або ініціатива</label>
+                        <select id="postTopic" class="field" onchange="buildPost()">
+                            <option value="відкриту зустріч у Молодіжному центрі">Відкрита зустріч у Молодіжному центрі</option>
+                            <option value="кар’єрний воркшоп «Молодіжне вікно»">Кар’єрний воркшоп «Молодіжне вікно»</option>
+                            <option value="опитування «Пульс молоді Верхньодніпровська»">Опитування «Пульс молоді Верхньодніпровська»</option>
+                            <option value="спільну міську толоку">Спільну міську толоку</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:12px;font-weight:800;display:block;margin-bottom:5px;">Тон комунікації</label>
+                        <select id="postTone" class="field" onchange="buildPost()">
+                            <option value="official">Офіційно</option>
+                            <option value="drive" selected>Драйвово</option>
+                            <option value="meme">Мемно</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="font-size:12px;font-weight:800;display:block;margin-bottom:5px;">Гасло або акцент</label>
+                        <input id="postTitle" class="field" value="Перезавантаження Верхньодніпровська" oninput="buildPost()">
+                    </div>
+                </div>
+                <div class="glass" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;">
+                    <pre id="postPreview" style="margin:0;white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.55;"></pre>
+                    <button class="btn-primary" style="align-self:flex-start;padding:10px 18px;font-size:13px;" onclick="copyPost()">📋 Скопіювати пост</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 19. [01:16–01:20] РОБОТА З КРИТИКОЮ, ХЕЙТОМ ТА БАЙДУЖІСТЮ -->
+        <section class="slide" data-title="01:16 Робота з хейтом">
+            <div>
+                <span class="eyebrow">01:16–01:20 · Репутаційна стійкість</span>
+                <h2 class="slide-title">Як відповідати на критику, хейт і байдужість</h2>
+                <p class="slide-sub">Факти, повага та запрошення до дії замість суперечок у коментарях.</p>
+            </div>
+            <div class="grid-3" id="hateGrid"></div>
+        </section>
+
+        <!-- 20. [01:20–01:23] ЦИФРОВИЙ СТЕК ТА ГІГІЄНА РОБОТИ КОМАНДИ -->
+        <section class="slide" data-title="01:20 Цифровий стек">
+            <div>
+                <span class="eyebrow">01:20–01:23 · Інструменти без хаосу</span>
+                <h2 class="slide-title">Цифровий стек та гігієна команди</h2>
+                <p class="slide-sub">4 базові інструменти: месенджер із темами, спільні документи/таблиці, дошка задач і календар.</p>
+            </div>
+            <div class="tabs" id="stackTabs"></div>
+            <div class="glass" style="padding:22px;" id="stackContent"></div>
+        </section>
+
+        <!-- 21. [01:23–01:26] АНТИКРИЗОВИЙ ПРОТОКОЛ -->
+        <section class="slide" data-title="01:23 Антикризовий протокол">
+            <div>
+                <span class="eyebrow">01:23–01:26 · Коли щось пішло не так</span>
+                <h2 class="slide-title">Антикризовий протокол команди</h2>
+                <p class="slide-sub">Чіткий порядок дій при зірваному заході, конфлікті або провалі дедлайну.</p>
+            </div>
+            <div class="grid-2" id="crisisGrid"></div>
+        </section>
+
+        <!-- 22. [01:26–01:28] ГЛОСАРІЙ З ЖИВИМ ПОШУКОМ -->
+        <section class="slide" data-title="01:26 Глосарій">
+            <div>
+                <span class="eyebrow">01:26–01:28 · Спільна мова</span>
+                <h2 class="slide-title">Глосарій молодіжної політики та проєктів</h2>
+                <p class="slide-sub">Миттєвий пошук за термінами та визначеннями.</p>
+            </div>
+            <input id="glossSearch" class="field" placeholder="🔎 Пошук терміна (наприклад: адвокація, дедлайн, стейкхолдер)..." oninput="renderGloss()">
+            <div class="grid-3" id="glossGrid"></div>
+        </section>
+
+        <!-- 23. [01:28–01:30] ДОРОЖНЯ КАРТА ПЕРЕЗАВАНТАЖЕННЯ 30-60-90 ДНІВ -->
+        <section class="slide" data-title="01:28 Дорожня карта 30-60-90">
+            <div>
+                <span class="eyebrow">01:28–01:30 · Горизонт реалізації</span>
+                <h2 class="slide-title">Дорожня карта перезавантаження: 30 · 60 · 90 днів</h2>
+                <p class="slide-sub">Покроковий ритм закріплення змін для Молодіжної ради Верхньодніпровська.</p>
+            </div>
+            <div class="grid-3">
+                <div class="glass" style="padding:18px;border-top:4px solid var(--cyan);">
+                    <div style="font-size:12px;font-weight:900;color:var(--cyan);">ДНІ 1–30 · ЗАПУСК І ДІАГНОСТИКА</div>
+                    <h3 style="margin:6px 0;">Ролі, календар і «Пульс молоді»</h3>
+                    <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Затвердити ролі та регулярний графік зустрічей, узгодити календар із Молодіжним центром, провести коротке опитування молоді.</p>
+                </div>
+                <div class="glass" style="padding:18px;border-top:4px solid var(--indigo);">
+                    <div style="font-size:12px;font-weight:900;color:var(--indigo);">ДНІ 31–60 · ПЕРШІ ПЕРЕМОГИ</div>
+                    <h3 style="margin:6px 0;">Пілотні проєкти і партнерства</h3>
+                    <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Реалізувати 1–2 «швидкі перемоги» (кар’єрна/освітня зустріч, локальна акція), налагодити контакти зі школами, старостатами та бізнесом.</p>
+                </div>
+                <div class="glass" style="padding:18px;border-top:4px solid var(--emerald);">
+                    <div style="font-size:12px;font-weight:900;color:var(--emerald);">ДНІ 61–90 · СИСТЕМНІСТЬ І ВПЛИВ</div>
+                    <h3 style="margin:6px 0;">Пропозиції до рішень і звітність</h3>
+                    <p style="margin:0;font-size:13px;color:var(--text-muted);line-height:1.55;">Підготувати аналітичні пропозиції на основі даних молоді, опублікувати відкритий квартальний звіт та оновити план на наступний цикл.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 24. [01:30–01:32] ФІНАЛЬНИЙ ЧЕКЛІСТ ГОТОВНОСТІ З КОНФЕТТІ -->
+        <section class="slide" data-title="01:30 Фінальний чекліст">
+            <div>
+                <span class="eyebrow">01:30–01:32 · Перевірка готовності</span>
+                <h2 class="slide-title">Фінальний чекліст готовності до перезавантаження</h2>
+                <p class="slide-sub">Відмічайте ключові зобов’язання команди — на 100% запуститься святкове конфетті!</p>
+            </div>
+            <div class="glass" style="padding:18px;">
+                <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+                    <span>Рівень готовності команди</span>
+                    <span id="chkPct" style="color:var(--emerald);">0%</span>
+                </div>
+                <div class="bar-track" style="height:10px;margin-bottom:14px;"><div id="chkBar" class="bar-fill" style="width:0%;background:linear-gradient(90deg,var(--indigo),var(--emerald));"></div></div>
+                <div class="grid-2" id="chkGrid"></div>
+            </div>
+        </section>
+
+        <!-- 25. [01:32–01:35 / ПІДСУМОК] ФІНАЛ «ДІЯ ПОЧИНАЄТЬСЯ СЬОГОДНІ» ТА ЕКСПОРТ .TXT -->
+        <section class="slide hero" data-title="01:32 Дія починається сьогодні">
+            <span class="hero-badge">🏆 Молодіжна рада Верхньодніпровська · Підсумок тренінгу</span>
+            <h2 class="hero-title"><span class="grad-text">Дія починається сьогодні</span></h2>
+            <p class="slide-sub" style="text-align:center;margin:0 auto;">
+                Збережіть результати командної роботи у текстовий звіт (.txt) і перейдіть до першого кроку вже цього тижня.
+            </p>
+            <div class="grid-4" style="max-width:960px;width:100%;margin:14px 0;">
+                <div class="glass" style="padding:16px;"><div id="sumRadar" style="font-size:28px;font-weight:900;color:var(--cyan);">0</div><div style="font-size:12px;color:var(--text-muted);">Середній бал колеса</div></div>
+                <div class="glass" style="padding:16px;"><div id="sumRoles" style="font-size:28px;font-weight:900;color:var(--violet);">0/6</div><div style="font-size:12px;color:var(--text-muted);">Ролей закріплено</div></div>
+                <div class="glass" style="padding:16px;"><div id="sumIdeas" style="font-size:28px;font-weight:900;color:var(--amber);">0</div><div style="font-size:12px;color:var(--text-muted);">Ідей у воркшопі</div></div>
+                <div class="glass" style="padding:16px;"><div id="sumChk" style="font-size:28px;font-weight:900;color:var(--emerald);">0%</div><div style="font-size:12px;color:var(--text-muted);">Готовність за чеклістом</div></div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+                <button class="btn-primary" onclick="exportReport()">⬇ Завантажити повний звіт (.txt)</button>
+                <button class="btn-deep admin-only" onclick="exportJsonReport()">🧾 Експорт JSON</button>
+                <button class="icon-btn" style="padding:12px 20px;border-radius:14px;background:rgba(245,158,11,0.18);border-color:var(--amber);color:var(--amber);" onclick="fireConfetti()">🎉 Запустити конфетті</button>
+                <button class="icon-btn admin-only" style="padding:12px 18px;border-radius:14px;" onclick="resetAll()">↺ Скинути дані</button>
+            </div>
+        </section>
+
+        <!-- ІНТЕРАКТИВНИЙ БЛОК ГЛЯДАЧА: ГОЛОСУВАННЯ ТА ВІДПОВІДІ ВЕДУЧОМУ -->
+        <section class="glass" id="viewerParticipationCard" style="margin-top:16px;padding:18px;display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                <div>
+                    <span class="eyebrow">💬 Інтерактив залу · Живий зв’язок із ведучим</span>
+                    <h3 id="activePollQuestion" style="margin:4px 0 0;font-size:17px;font-weight:800;">Який виклик Верхньодніпровська зараз №1 для Молодіжної ради?</h3>
+                </div>
+                <span class="role-pill viewer" id="viewerSentCount">Надіслано відповідей: 0</span>
+            </div>
+            <div class="grid-2" id="pollOptionsContainer"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="viewerNameInput" class="field" style="flex:1;min-width:150px;" placeholder="Ваше ім’я або роль (необов’язково)">
+                <input id="viewerNoteInput" class="field" style="flex:2.5;min-width:220px;" placeholder="Коротка думка, пропозиція або ідея для Верхньодніпровська..." onkeydown="if(event.key==='Enter') submitViewerResponse()">
+                <button class="btn-primary" style="padding:9px 18px;font-size:13px;" onclick="submitViewerResponse()">📨 Надіслати ведучому</button>
+            </div>
+            <div id="viewerHistoryBox" style="font-size:12px;color:var(--text-muted);display:flex;flex-direction:column;gap:4px;"></div>
+        </section>
+
+        <!-- ТРЕНІНГОВИЙ ІНСТРУМЕНТАРІЙ: ВПРАВИ, ДЕБАТИ ТА ПІТЧ -->
+        <section class="glass" id="trainingLabCard" style="margin-top:14px;padding:18px;display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+                <div>
+                    <span class="eyebrow">🎯 Тренінговий практикум · Вправи, дебати та пітч</span>
+                    <h3 style="margin:4px 0 0;font-size:18px;font-weight:900;">Інструментарій тренера та учасників для живих вправ</h3>
+                </div>
+                <div class="tabs" id="labModeTabs">
+                    <button class="tab-btn active" onclick="switchLabMode('drills', this)">⏱ Вправи з таймером</button>
+                    <button class="tab-btn" onclick="switchLabMode('debates', this)">⚖️ Конструктор дебатів</button>
+                    <button class="tab-btn" onclick="switchLabMode('pitch', this)">🎤 Пітч за 60 сек</button>
+                </div>
+            </div>
+
+            <!-- Вкладка 1: Швидкі тренінгові вправи -->
+            <div id="labPane-drills" style="display:flex;flex-direction:column;gap:12px;">
+                <div class="grid-3" id="drillsCardsGrid"></div>
+                <div class="glass" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--cyan);">Фіксація інсайту / висновку поточньої вправи</div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <input id="drillInsightInput" class="field" style="flex:3;min-width:220px;" placeholder="Який головний висновок зробила команда під час вправи?" onkeydown="if(event.key==='Enter') saveDrillInsight()">
+                        <button class="btn-primary" style="padding:9px 16px;font-size:12px;" onclick="saveDrillInsight()">+ Записати у звіт</button>
+                    </div>
+                    <div id="drillInsightsList" style="display:flex;flex-direction:column;gap:6px;"></div>
+                </div>
+            </div>
+
+            <!-- Вкладка 2: Конструктор дебатів -->
+            <div id="labPane-debates" style="display:none;flex-direction:column;gap:12px;">
+                <div class="glass" style="padding:14px;display:flex;flex-direction:column;gap:10px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--amber);">Теза для тренінгових дебатів</div>
+                    <input id="debateTopicInput" class="field" oninput="updateDebateTopic(this.value)">
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <select id="debateStanceSelect" class="field" style="flex:1;min-width:140px;">
+                            <option value="for">✅ Позиція «ЗА»</option>
+                            <option value="against">⛔ Позиція «ПРОТИ / РИЗИКИ»</option>
+                            <option value="mod">⚖️ Модератор / Компроміс</option>
+                        </select>
+                        <input id="debateArgInput" class="field" style="flex:3;min-width:220px;" placeholder="Додайте аргумент, приклад або контраргумент..." onkeydown="if(event.key==='Enter') addDebateArgument()">
+                        <button class="btn-primary" style="padding:9px 16px;font-size:12px;" onclick="addDebateArgument()">+ Додати аргумент</button>
+                    </div>
+                </div>
+                <div class="grid-3" id="debateColumnsGrid"></div>
+            </div>
+
+            <!-- Вкладка 3: Генератор пітчу за 60 секунд -->
+            <div id="labPane-pitch" style="display:none;flex-direction:column;gap:12px;">
+                <div class="grid-2">
+                    <div class="glass" style="padding:14px;display:flex;flex-direction:column;gap:9px;">
+                        <input id="pitchProblemInput" class="field" placeholder="Проблема молоді у Верхньодніпровську..." oninput="renderPitchPreview()">
+                        <input id="pitchSolutionInput" class="field" placeholder="Наше рішення / ініціатива..." oninput="renderPitchPreview()">
+                        <input id="pitchPartnerInput" class="field" placeholder="Хто партнер (Молодіжний центр, бізнес, школи, виконком)..." oninput="renderPitchPreview()">
+                        <input id="pitchAskInput" class="field" placeholder="Чого просимо (підтримка, локація, участь, рішення)..." oninput="renderPitchPreview()">
+                    </div>
+                    <div class="glass" style="padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+                        <pre id="pitchPreviewText" style="margin:0;white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.55;"></pre>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                            <button class="btn-primary" style="padding:9px 15px;font-size:12px;" onclick="copyPitchText()">📋 Копіювати пітч</button>
+                            <button class="btn-deep" onclick="sendPitchToWorkshop()">🚀 У воркшоп ідей</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- НИЖНЯ НАВІГАЦІЯ -->
+    <footer class="bottombar">
+        <button class="icon-btn" onclick="prevSlide()">← Назад</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn-primary" style="padding:8px 18px;font-size:13px;border-radius:11px;" onclick="nextSlide()">Далі →</button>
+    </footer>
+
+    <!-- МОДАЛКА: СІТКА 25 СЛАЙДІВ (G) -->
+    <div class="modal-backdrop" id="overviewModal" onclick="if(event.target===this) toggleOverview()">
+        <div class="modal-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+                <h3 style="margin:0;">Огляд усіх 25 слайдів (00:00–01:30)</h3>
+                <button class="icon-btn" onclick="toggleOverview()">✕ Закрити</button>
+            </div>
+            <div class="grid-4" id="overviewGrid"></div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА: DEEP DIVE -->
+    <div class="modal-backdrop" id="deepModal" onclick="if(event.target===this) closeDeep()">
+        <div class="modal-box" style="max-width:680px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 id="deepTitle" style="margin:0;"></h3>
+                <button class="icon-btn" onclick="closeDeep()">✕</button>
+            </div>
+            <div id="deepBody" style="font-size:14px;line-height:1.6;color:var(--text-muted);"></div>
+        </div>
+    </div>
+
+    <!-- ДРОВЕР: НОТАТКИ ТРЕНЕРА (N) -->
+    <aside class="notes-drawer" id="notesDrawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;">📝 Нотатки тренера</h3>
+            <button class="icon-btn" onclick="toggleNotes()">✕</button>
+        </div>
+        <div class="glass" style="padding:16px;" id="notesBody"></div>
+    </aside>
+
+    <!-- МОДАЛКА: ВХІД У ПАНЕЛЬ АДМІНА (PIN-КОД) -->
+    <div class="modal-backdrop" id="pinModal" onclick="if(event.target===this) closePinModal()">
+        <div class="modal-box" style="max-width:440px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="margin:0;">🔐 Вхід у Панель Адміна</h3>
+                <button class="icon-btn" onclick="closePinModal()">✕</button>
+            </div>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--text-muted);line-height:1.5;">
+                Введіть PIN-код ведучого (за замовчуванням <strong>1926</strong>) або скористайтеся швидким входом для тренування.
+            </p>
+            <input id="pinInput" type="password" class="field" placeholder="PIN-код (за замовчуванням 1926)" onkeydown="if(event.key==='Enter') verifyAdminPin()">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                <button class="btn-primary" style="flex:1;padding:10px 16px;" onclick="verifyAdminPin()">Увійти</button>
+                <button class="icon-btn" style="padding:10px 14px;" onclick="quickSwitchRole('admin')">⚡ Швидко (Адмін)</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ДРОВЕР: ПОВНОЦІННА ПАНЕЛЬ АДМІНА (ВЕДУЧОГО) -->
+    <aside class="admin-drawer" id="adminDrawer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+                <span class="role-pill admin">🛠 Панель Адміна / Ведучого</span>
+                <h3 style="margin:6px 0 0;">Керування тренінгом (90 хв)</h3>
+            </div>
+            <div style="display:flex;gap:6px;">
+                <button class="icon-btn" onclick="quickSwitchRole('viewer')" title="Переключитися на вигляд глядача">👁 Глядач</button>
+                <button class="icon-btn" onclick="toggleAdminDrawer()">✕</button>
+            </div>
+        </div>
+
+        <div class="admin-tabs" id="adminTabs">
+            <button class="tab-btn active" onclick="switchAdminTab('live', this)">📡 Ефір і Таймери</button>
+            <button class="tab-btn" onclick="switchAdminTab('slides', this)">🎞 Слайди (25)</button>
+            <button class="tab-btn" onclick="switchAdminTab('poll', this)">📊 Опитування і Зал</button>
+            <button class="tab-btn" onclick="switchAdminTab('settings', this)">⚙ PIN і Дані</button>
+        </div>
+
+        <!-- Вкладка 1: Живий ефір і таймери -->
+        <div class="glass admin-section" id="adminTab-live">
+            <div style="font-weight:800;font-size:13px;">Синхронізація з глядачами</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-primary" style="padding:9px 14px;font-size:12px;" onclick="syncNowToViewers()">⇄ Синхронізувати глядачів до слайда <span id="adminCurrentSlideNum">1</span></button>
+                <label class="icon-btn" style="cursor:pointer;">
+                    <input type="checkbox" id="followLeaderCheckbox" onchange="toggleFollowLeader(this.checked)" style="accent-color:var(--cyan);">
+                    <span>Ведучий веде усіх</span>
+                </label>
+            </div>
+
+            <div style="font-weight:800;font-size:13px;margin-top:4px;">Глобальний таймер (01:30:00) та воркшоп</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn-mini emerald" onclick="adminControlTimer('start')">▶ Старт</button>
+                <button class="btn-mini amber" onclick="adminControlTimer('pause')">⏸ Пауза</button>
+                <button class="btn-mini" onclick="adminControlTimer('add60')">+1 хв</button>
+                <button class="btn-mini" onclick="adminControlTimer('add300')">+5 хв</button>
+                <button class="btn-mini" onclick="adminControlTimer('reset')">↺ 90:00</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn-mini emerald" onclick="adminControlWs('start')">▶ Воркшоп</button>
+                <button class="btn-mini amber" onclick="adminControlWs('pause')">⏸ Пауза</button>
+                <button class="btn-mini" onclick="adminControlWs('set900')">15:00</button>
+                <button class="btn-mini" onclick="adminControlWs('set480')">08:00</button>
+            </div>
+
+            <div style="font-weight:800;font-size:13px;margin-top:4px;">Пресети таймінгу по блоках 90-хвилинного тренінгу</div>
+            <div class="grid-2" id="timingPresetsBox"></div>
+
+            <div style="font-weight:800;font-size:13px;margin-top:4px;">📢 Живе оголошення на екран глядачів</div>
+            <div style="display:flex;gap:6px;">
+                <input id="adminAnnouncementInput" class="field" placeholder="Наприклад: Переходимо до вправи №2 — оберіть 2 кола впливу...">
+                <button class="btn-primary" style="padding:8px 14px;font-size:12px;" onclick="publishAnnouncement()">Показати</button>
+            </div>
+            <button class="btn-mini" style="align-self:flex-start;" onclick="clearLiveAnnouncement()">Приховати оголошення</button>
+        </div>
+
+        <!-- Вкладка 2: Керування 25 слайдами -->
+        <div class="glass admin-section" id="adminTab-slides" style="display:none;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-weight:800;font-size:13px;">Видимість слайдів для глядачів</span>
+                <button class="btn-mini emerald" onclick="showAllSlidesToViewers()">✓ Відкрити всі 25</button>
+            </div>
+            <div id="adminSlidesVisibilityList" style="display:flex;flex-direction:column;gap:6px;max-height:58vh;overflow-y:auto;"></div>
+        </div>
+
+        <!-- Вкладка 3: Опитування та відповіді глядачів -->
+        <div class="glass admin-section" id="adminTab-poll" style="display:none;">
+            <div style="font-weight:800;font-size:13px;">Активне міні-опитування для залу</div>
+            <select id="pollPresetSelect" class="field" onchange="applyPollPreset(this.value)">
+                <option value="p1">1. Який виклик Верхньодніпровська зараз №1?</option>
+                <option value="p2">2. Готовність ради до перезавантаження (фокус)</option>
+                <option value="p3">3. Найефективніший формат роботи на найближчий місяць</option>
+            </select>
+            <input id="customPollQuestionInput" class="field" placeholder="Текст запитання для глядачів..." oninput="updateCustomPollQuestion(this.value)">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn-mini emerald" onclick="addDemoViewerResponses()">+ Додати демо-відповіді залу</button>
+                <button class="btn-mini" onclick="clearPollResponses()">↺ Очистити голоси/відповіді</button>
+            </div>
+            <div id="adminPollStats" style="display:flex;flex-direction:column;gap:8px;"></div>
+            <div style="font-weight:800;font-size:13px;margin-top:6px;">Відповіді глядачів (<span id="adminRespTotal">0</span>)</div>
+            <div id="adminResponsesList" style="display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto;"></div>
+        </div>
+
+        <!-- Вкладка 4: PIN-код, нотатки та експорт -->
+        <div class="glass admin-section" id="adminTab-settings" style="display:none;">
+            <div style="font-weight:800;font-size:13px;">Зміна PIN-коду адміністратора</div>
+            <div style="display:flex;gap:8px;">
+                <input id="newAdminPinInput" class="field" placeholder="Новий PIN (наприклад: 2026)">
+                <button class="btn-primary" style="padding:8px 14px;font-size:12px;" onclick="saveNewAdminPin()">Зберегти PIN</button>
+            </div>
+            <div style="font-weight:800;font-size:13px;margin-top:4px;">Нотатки тренера для поточного слайда</div>
+            <textarea id="adminSlideNoteEditor" class="field" rows="4" placeholder="Редагуйте нотатку тренера для поточного слайда..." oninput="saveCurrentSlideNote(this.value)"></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                <button class="btn-primary" style="padding:9px 14px;font-size:12px;" onclick="exportReport()">⬇ Експорт звіту (.txt)</button>
+                <button class="btn-deep" onclick="exportJsonReport()">🧾 Експорт сесії (.json)</button>
+                <button class="icon-btn" onclick="resetAll()">↺ Скинути всю сесію</button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="toast" id="toast">Готово!</div>
+
+    <script>
+        /* =========================================================================
+           2. СТАН ДОДАТКУ, РОЛІ (АДМІН / ГЛЯДАЧ), LOCALSTORAGE ТА BROADCASTCHANNEL
+           ========================================================================= */
+        const STORAGE_KEY = 'vdn_youth_council_25_v2';
+        const ROLE_SESSION_KEY = 'vdn_youth_council_role_v2';
+        const CHANNEL_NAME = 'vdn_youth_council_25_channel_v2';
+
+        const POLL_PRESETS = {
+            p1: {
+                question: 'Який виклик Верхньодніпровська зараз №1 для Молодіжної ради?',
+                options: [
+                    'Видимість ради та жива комунікація з молоддю',
+                    'Кар’єра, перше працевлаштування та навички',
+                    'Простір, дозвілля та локальні ініціативи у громаді',
+                    'Чіткі ролі, регулярність і проєктна дисципліна'
+                ]
+            },
+            p2: {
+                question: 'На чому маємо зробити головний акцент у перші 30 днів перезавантаження?',
+                options: [
+                    'Опитування «Пульс молоді Верхньодніпровська»',
+                    'Синхронізація з Молодіжним центром і «Молодіжним вікном»',
+                    'Запуск 1–2 «швидких перемог» із партнерами',
+                    'Налаштування регламенту, ролей і календаря зустрічей'
+                ]
+            },
+            p3: {
+                question: 'Який формат зустрічей ради найефективніший для нашої команди?',
+                options: [
+                    'Короткі робочі спринти до 60 хв за чіткою аджендою',
+                    'Практичні воркшопи під конкретні проєкти та події',
+                    'Зустрічі в молодіжному просторі з відкритим обговоренням',
+                    'Гібридний формат + робота малими групами між зустрічами'
+                ]
+            }
+        };
+
+        const defState = {
+            energy: [0,0,0,0,0],
+            quiz: {},
+            radar: [6,4,7,5,5,5],
+            roles: {},
+            sim: { gov:50, youth:50, energy:50, done:{} },
+            budget: { loc:0, mat:1500, promo:500, coffee:1200, res:500, spon:2000 },
+            ideas: [
+                { txt:'Опитування «Пульс молоді Верхньодніпровська»', tag:'Громада' },
+                { txt:'Кар’єрний воркшоп разом із «Молодіжним вікном»', tag:"Кар'єра" }
+            ],
+            matrix: {
+                q1:['Опитування молоді в соцмережах'],
+                q2:['Партнерський проєкт зі школами та бізнесом'],
+                q3:['Оновити оформлення каналів'],
+                q4:['Великий міжрегіональний зліт']
+            },
+            crisis: [false,false,false,false],
+            checks: [false,false,false,false,false,false],
+            // Тренінговий практикум: висновки вправ, дебати та пітч
+            drillInsights: [
+                'Головний фокус на найближчі 30 днів — чіткі ролі та опитування молоді громади.'
+            ],
+            debate: {
+                topic: 'Краще запустити 2 малі ініціативи за 30 днів із партнерами, ніж чекати великого бюджету на 1 масштабний проєкт',
+                items: [
+                    { stance: 'for', text: 'Швидка перевірка гіпотез і видимий результат для молоді вже цього місяця.' },
+                    { stance: 'against', text: 'Ризик розпорошити увагу, якщо не закріпити відповідальних за кожною ініціативою.' },
+                    { stance: 'mod', text: '1 малий пілот як «швидка перемога» + підготовка 1 спільного проєкту з партнерами.' }
+                ]
+            },
+            pitch: {
+                problem: 'Молодь Верхньодніпровська потребує більше зрозумілих можливостей для самореалізації, дозвілля та участі в рішеннях громади',
+                solution: 'Провести опитування «Пульс молоді Верхньодніпровська» та запустити практичну зустріч у молодіжному просторі',
+                partner: 'КУ «Молодіжний центр відкритих можливостей», «Молодіжне вікно» та заклади освіти',
+                ask: 'Підтримка в поширенні опитування, узгодження майданчика та зворотний зв’язок щодо пропозицій молоді'
+            },
+            // Синхронізація між Панеллю Адміна та Режимом Глядача
+            adminPin: '1926',
+            leaderSlide: 0,
+            followLeader: true,
+            hiddenSlides: [],
+            announcement: '',
+            customNotes: {},
+            poll: {
+                presetId: 'p1',
+                question: POLL_PRESETS.p1.question,
+                options: POLL_PRESETS.p1.options.slice(),
+                votes: [0, 0, 0, 0],
+                responses: []
+            },
+            timerSync: {
+                remainingSec: 5400,
+                running: false,
+                updatedAt: Date.now()
+            },
+            wsSync: {
+                remainingSec: 900,
+                running: false,
+                updatedAt: Date.now()
+            }
+        };
+
+        function loadPersistedState() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                return {
+                    ...defState,
+                    ...raw,
+                    sim: { ...defState.sim, ...(raw.sim || {}) },
+                    budget: { ...defState.budget, ...(raw.budget || {}) },
+                    matrix: { ...defState.matrix, ...(raw.matrix || {}) },
+                    customNotes: { ...defState.customNotes, ...(raw.customNotes || {}) },
+                    drillInsights: Array.isArray(raw.drillInsights) ? raw.drillInsights : defState.drillInsights.slice(),
+                    debate: {
+                        topic: raw.debate?.topic || defState.debate.topic,
+                        items: Array.isArray(raw.debate?.items) ? raw.debate.items : defState.debate.items.slice()
+                    },
+                    pitch: { ...defState.pitch, ...(raw.pitch || {}) },
+                    poll: {
+                        ...defState.poll,
+                        ...(raw.poll || {}),
+                        options: Array.isArray(raw.poll?.options) && raw.poll.options.length === 4 ? raw.poll.options : defState.poll.options.slice(),
+                        votes: Array.isArray(raw.poll?.votes) && raw.poll.votes.length === 4 ? raw.poll.votes : [0, 0, 0, 0],
+                        responses: Array.isArray(raw.poll?.responses) ? raw.poll.responses : []
+                    },
+                    timerSync: { ...defState.timerSync, ...(raw.timerSync || {}) },
+                    wsSync: { ...defState.wsSync, ...(raw.wsSync || {}) },
+                    hiddenSlides: Array.isArray(raw.hiddenSlides) ? raw.hiddenSlides : []
+                };
+            } catch (e) {
+                return JSON.parse(JSON.stringify(defState));
+            }
+        }
+
+        let state = loadPersistedState();
+        let currentRole = 'viewer'; // 'admin' | 'viewer'
+        let viewerSelectedOption = null;
+        let viewerSentCount = 0;
+
+        const bc = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+        if (bc) {
+            bc.onmessage = (ev) => {
+                if (!ev.data || ev.data.type !== 'STATE_SYNC') return;
+                state = loadPersistedState();
+                applyRemoteStateSync(ev.data.reason || '');
+            };
+        }
+        window.addEventListener('storage', (ev) => {
+            if (ev.key === STORAGE_KEY) {
+                state = loadPersistedState();
+                applyRemoteStateSync('storage');
+            }
+        });
+
+        function save(reason = 'update') {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            updateSummary();
+            if (bc) bc.postMessage({ type: 'STATE_SYNC', reason, ts: Date.now() });
+        }
+        function toast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg; t.classList.add('show');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+        }
+
+        function resolveInitialRole() {
+            const params = new URLSearchParams(window.location.search);
+            const qpRole = (params.get('role') || params.get('mode') || '').toLowerCase();
+            const hashRole = (window.location.hash || '').replace('#', '').toLowerCase();
+            if (qpRole === 'admin' || hashRole === 'admin') return 'admin';
+            if (qpRole === 'viewer' || hashRole === 'viewer') return 'viewer';
+            const savedRole = sessionStorage.getItem(ROLE_SESSION_KEY);
+            return savedRole === 'admin' ? 'admin' : 'viewer';
+        }
+
+        function setRole(role, notify = true) {
+            currentRole = (role === 'admin') ? 'admin' : 'viewer';
+            sessionStorage.setItem(ROLE_SESSION_KEY, currentRole);
+            document.body.classList.toggle('role-viewer', currentRole === 'viewer');
+
+            const badge = document.getElementById('roleBadge');
+            const label = document.getElementById('roleLabel');
+            const switchBtn = document.getElementById('roleSwitchBtn');
+            const drawerBtn = document.getElementById('adminDrawerBtn');
+
+            if (currentRole === 'admin') {
+                badge.className = 'role-pill admin';
+                label.textContent = 'ПАНЕЛЬ АДМІНА';
+                switchBtn.textContent = '👁 Режим Глядача';
+                drawerBtn.style.display = 'inline-flex';
+                if (currentRole === 'admin' && state.hiddenSlides.includes(cur)) {
+                    // Адмін бачить будь-який слайд
+                }
+            } else {
+                badge.className = 'role-pill viewer';
+                label.textContent = 'РЕЖИМ ГЛЯДАЧА';
+                switchBtn.textContent = '🔐 Увійти як Адмін';
+                drawerBtn.style.display = 'none';
+                document.getElementById('adminDrawer').classList.remove('open');
+                document.getElementById('notesDrawer').classList.remove('open');
+                if (state.hiddenSlides.includes(cur)) {
+                    const safeIdx = findFirstVisibleSlide(cur);
+                    cur = safeIdx;
+                }
+            }
+            updateUI();
+            renderAdminDrawer();
+            renderPollBox();
+            if (notify) toast(currentRole === 'admin' ? 'Активовано Панель Адміна' : 'Активовано Режим Глядача');
+        }
+
+        function handleRoleButtonClick() {
+            if (currentRole === 'admin') {
+                quickSwitchRole('viewer');
+            } else {
+                openPinModal();
+            }
+        }
+        function openPinModal() {
+            document.getElementById('pinInput').value = '';
+            document.getElementById('pinModal').classList.add('open');
+            setTimeout(() => document.getElementById('pinInput').focus(), 40);
+        }
+        function closePinModal() {
+            document.getElementById('pinModal').classList.remove('open');
+        }
+        function verifyAdminPin() {
+            const entered = document.getElementById('pinInput').value.trim();
+            if (entered === (state.adminPin || '1926')) {
+                closePinModal();
+                setRole('admin');
+                document.getElementById('adminDrawer').classList.add('open');
+            } else {
+                toast('Невірний PIN-код! За замовчуванням: 1926');
+            }
+        }
+        function quickSwitchRole(targetRole) {
+            closePinModal();
+            setRole(targetRole);
+            if (targetRole === 'admin') {
+                document.getElementById('adminDrawer').classList.add('open');
+            }
+        }
+        function openAdminOrLogin() {
+            if (currentRole === 'admin') {
+                document.getElementById('adminDrawer').classList.toggle('open');
+            } else {
+                openPinModal();
+            }
+        }
+        function toggleAdminDrawer() {
+            if (currentRole !== 'admin') { openPinModal(); return; }
+            document.getElementById('adminDrawer').classList.toggle('open');
+            renderAdminDrawer();
+        }
+        function switchAdminTab(tabId, btnEl) {
+            ['live', 'slides', 'poll', 'settings'].forEach(id => {
+                document.getElementById('adminTab-' + id).style.display = (id === tabId) ? 'flex' : 'none';
+            });
+            document.querySelectorAll('#adminTabs .tab-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderAdminDrawer();
+        }
+
+        function findFirstVisibleSlide(fromIndex = 0) {
+            for (let i = fromIndex; i < slides.length; i++) {
+                if (!state.hiddenSlides.includes(i)) return i;
+            }
+            for (let i = 0; i < slides.length; i++) {
+                if (!state.hiddenSlides.includes(i)) return i;
+            }
+            return 0;
+        }
+
+        function applyRemoteStateSync(reason) {
+            renderAnnouncement();
+            renderPollBox();
+            renderAdminDrawer();
+            renderTrainingLab();
+            if (currentRole === 'viewer') {
+                if (state.hiddenSlides.includes(cur)) {
+                    cur = findFirstVisibleSlide(state.leaderSlide);
+                }
+                if (state.followLeader && !state.hiddenSlides.includes(state.leaderSlide)) {
+                    cur = state.leaderSlide;
+                }
+            }
+            updateUI();
+            if (reason === 'force_sync' && currentRole === 'viewer') {
+                toast(`Ведучий синхронізував екран на слайд №${state.leaderSlide + 1}`);
+            }
+        }
+
+        function syncNowToViewers() {
+            state.leaderSlide = cur;
+            save('force_sync');
+            toast(`Глядачів синхронізовано до слайда №${cur + 1}`);
+        }
+        function toggleFollowLeader(checked) {
+            state.followLeader = checked;
+            if (checked && currentRole === 'viewer' && !state.hiddenSlides.includes(state.leaderSlide)) {
+                cur = state.leaderSlide;
+            }
+            save('follow_mode');
+            updateUI();
+        }
+        function syncViewerToLeader() {
+            if (state.hiddenSlides.includes(state.leaderSlide)) {
+                toast('Цей слайд тимчасово приховано ведучим');
+                return;
+            }
+            cur = state.leaderSlide;
+            updateUI();
+            toast(`Перейшли на слайд ведучого №${cur + 1}`);
+        }
+
+        function publishAnnouncement() {
+            const txt = document.getElementById('adminAnnouncementInput').value.trim();
+            if (!txt) { toast('Введіть текст оголошення'); return; }
+            state.announcement = txt;
+            save('announcement');
+            renderAnnouncement();
+            toast('Оголошення надіслано глядачам');
+        }
+        function clearLiveAnnouncement() {
+            state.announcement = '';
+            document.getElementById('adminAnnouncementInput').value = '';
+            save('announcement');
+            renderAnnouncement();
+        }
+        function renderAnnouncement() {
+            const banner = document.getElementById('liveBanner');
+            const textEl = document.getElementById('liveBannerText');
+            if (state.announcement && state.announcement.trim()) {
+                textEl.textContent = state.announcement;
+                banner.classList.add('show');
+            } else {
+                banner.classList.remove('show');
+            }
+        }
+
+        /* =========================================================================
+           3. НАВІГАЦІЯ, ГАРЯЧІ КЛАВІШІ ТА НОТАТКИ ТРЕНЕРА (25 СЛАЙДІВ)
+           ========================================================================= */
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        let cur = 0;
+        const notes = [
+            '00:00–00:05: Привітайте учасників у Верхньодніпровську. Запустіть глобальний таймер 01:30:00 і задайте фокус на практичну трансформацію ради.',
+            '00:05–00:10: Попросіть кожного натиснути свій рівень енергії та готовності до змін (1–5). Зверніть увагу на загальний пульс групи.',
+            '00:10–00:15: Нагадайте контекст запуску ради (березень 2026 року, рішення виконкому № 85 від 18.03.2026) і пройдіть 4 питання «Правда / Міф».',
+            '00:15–00:20: Розберіть правову основу та культуру протоколів. Запитайте: які рішення ради мають найбільший шанс бути підтриманими?',
+            '00:20–00:24: Покажіть взаємодію ради, Молодіжного центру відкритих можливостей, сервісу «Молодіжне вікно» та виконкому — без змішування ролей.',
+            '00:24–00:28: Проклікайте 5 груп стейкхолдерів Верхньодніпровська та оберіть 2 пріоритетні контакти на найближчі два тижні.',
+            '00:28–00:32: Разом із командою виставте бали у «Колесі ефективності». Визначте напрям із найнижчим показником.',
+            '00:32–00:36: Перемикайте критерії «Парламент vs Проєктна лабораторія» — обговоріть, що вже працює, а що варто змінити.',
+            '00:36–00:40: Переверніть 6 карток пасток вигорання та формалізму. Оберіть головний антидот для команди ради.',
+            '00:40–00:44: Розіграйте 3 управлінські кейси в симуляторі засідання. Обговоріть баланс між довірою влади, молоді та енергією команди.',
+            '00:44–00:48: Закріпіть імена відповідальних за 6 ролями/комітетами — без «одного лідера на все».',
+            '00:48–00:52: Зафіксуйте правило одного результату на кожне засідання: адженда за 48 год, таймінг, протокол, дедлайни.',
+            '00:52–00:56: Сформуйте короткий опитувальник «Пульс молоді Верхньодніпровська» на 5 питань, щоб не спиратися на припущення.',
+            '00:56–01:00: Запустіть таймер воркшопу 15:00. Зберіть конкретні ідеї та виклики Верхньодніпровська з тегами.',
+            '01:00–01:04: Розподіліть ідеї у матриці «Ефект vs Зусилля». Визначте щонайменше 2 «Швидкі перемоги».',
+            '01:04–01:08: Пройдіть 5 кроків проєктного циклу — від реального запиту молоді до вимірних метрик результату.',
+            '01:08–01:12: Прорахуйте міні-бюджет реальної події та обговоріть залучення локального бізнесу й партнерів.',
+            '01:12–01:16: Згенеруйте анонс у трьох тонах і перевірте, який голос найкраще відгукується молоді громади.',
+            '01:16–01:20: Пропрацюйте 3 сценарії реакції на критику та хейт — спокійно, фактами та з фокусом на конструктив.',
+            '01:20–01:23: Узгодьте єдиний цифровий стек (чати за темами, спільні файли, дошка задач, календар).',
+            '01:23–01:26: Обговоріть антикризовий протокол на випадок форс-мажору чи спаду темпу.',
+            '01:26–01:28: Скористайтеся пошуком у глосарії, щоб вирівняти термінологію всередині команди.',
+            '01:28–01:30: Пройдіть дорожню карту 30 · 60 · 90 днів та узгодьте найближчі контрольні точки.',
+            '01:30–01:32: Відмітьте пункти фінального чекліста — при 100% запустяться конфетті.',
+            '01:32–01:35: Підбийте підсумки, запустіть конфетті та завантажте готовий .txt-звіт тренінгу.'
+        ];
+
+        function getSlideNote(index) {
+            if (state.customNotes && typeof state.customNotes[index] === 'string' && state.customNotes[index].trim()) {
+                return state.customNotes[index];
+            }
+            return notes[index] || '';
+        }
+        function saveCurrentSlideNote(val) {
+            state.customNotes[cur] = val;
+            save('notes');
+            document.getElementById('notesBody').innerHTML = `
+                <div style="font-weight:900;color:var(--cyan);margin-bottom:8px;">Слайд ${cur + 1} з ${slides.length}: ${slides[cur].dataset.title}</div>
+                <p style="margin:0;line-height:1.6;">${getSlideNote(cur)}</p>`;
+        }
+
+        function updateUI() {
+            slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+            document.getElementById('slideCounter').textContent = `${cur + 1} / ${slides.length}`;
+            document.getElementById('progressFill').style.width = `${((cur + 1) / slides.length) * 100}%`;
+            document.querySelectorAll('.dot').forEach((d, i) => {
+                const isHiddenForViewer = (currentRole === 'viewer' && state.hiddenSlides.includes(i));
+                d.style.display = isHiddenForViewer ? 'none' : 'inline-block';
+                d.classList.toggle('active', i === cur);
+            });
+            document.getElementById('notesBody').innerHTML = `
+                <div style="font-weight:900;color:var(--cyan);margin-bottom:8px;">Слайд ${cur + 1} з ${slides.length}: ${slides[cur].dataset.title}</div>
+                <p style="margin:0;line-height:1.6;">${getSlideNote(cur)}</p>`;
+
+            const syncBar = document.getElementById('viewerSyncBar');
+            const syncText = document.getElementById('viewerSyncText');
+            const syncBtn = document.getElementById('syncToLeadBtn');
+            if (currentRole === 'viewer') {
+                syncBar.classList.add('show');
+                const behind = (cur !== state.leaderSlide && !state.hiddenSlides.includes(state.leaderSlide));
+                syncText.textContent = state.followLeader
+                    ? `Синхронізація активна · Ведучий на слайді №${state.leaderSlide + 1}`
+                    : `Вільний перегляд · Ведучий зараз на слайді №${state.leaderSlide + 1}`;
+                syncBtn.style.display = (!state.followLeader && behind) ? 'inline-flex' : 'none';
+            } else {
+                syncBar.classList.remove('show');
+            }
+
+            const adminSlideNum = document.getElementById('adminCurrentSlideNum');
+            if (adminSlideNum) adminSlideNum.textContent = String(cur + 1);
+            const noteEditor = document.getElementById('adminSlideNoteEditor');
+            if (noteEditor && document.activeElement !== noteEditor) {
+                noteEditor.value = getSlideNote(cur);
+            }
+
+            if (cur === 6) setTimeout(drawRadar, 40);
+            updateSummary();
+        }
+        function goToSlide(i) {
+            let target = Math.max(0, Math.min(slides.length - 1, i));
+            if (currentRole === 'viewer' && state.hiddenSlides.includes(target)) {
+                target = findFirstVisibleSlide(target);
+                toast('Цей слайд приховано ведучим');
+            }
+            cur = target;
+            if (currentRole === 'admin') {
+                state.leaderSlide = cur;
+                save('leader_slide');
+            }
+            updateUI();
+            document.getElementById('overviewModal').classList.remove('open');
+        }
+        function nextSlide() {
+            if (cur >= slides.length - 1) return;
+            let next = cur + 1;
+            if (currentRole === 'viewer') {
+                while (next < slides.length && state.hiddenSlides.includes(next)) next++;
+                if (next >= slides.length) return;
+            }
+            goToSlide(next);
+        }
+        function prevSlide() {
+            if (cur <= 0) return;
+            let prev = cur - 1;
+            if (currentRole === 'viewer') {
+                while (prev >= 0 && state.hiddenSlides.includes(prev)) prev--;
+                if (prev < 0) return;
+            }
+            goToSlide(prev);
+        }
+        function toggleTheme() {
+            const dark = document.documentElement.classList.toggle('dark');
+            document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+            if (cur === 6) drawRadar();
+        }
+        function toggleNotes() {
+            if (currentRole !== 'admin') { toast('Нотатки тренера доступні у Панелі Адміна'); return; }
+            document.getElementById('notesDrawer').classList.toggle('open');
+        }
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+            else document.exitFullscreen?.();
+        }
+        function toggleOverview() {
+            const m = document.getElementById('overviewModal');
+            m.classList.toggle('open');
+            if (m.classList.contains('open')) {
+                document.getElementById('overviewGrid').innerHTML = slides.map((s, i) => {
+                    const hidden = state.hiddenSlides.includes(i);
+                    if (currentRole === 'viewer' && hidden) return '';
+                    return `
+                        <button class="overview-item ${i === cur ? 'active' : ''}" onclick="goToSlide(${i})">
+                            <div style="font-size:10px;color:var(--text-muted);">Слайд ${i + 1} ${hidden ? '· 🔒 Прихований' : ''}</div>
+                            <div style="font-weight:800;font-size:12px;">${s.dataset.title}</div>
+                        </button>`;
+                }).join('');
+            }
+        }
+        document.addEventListener('keydown', e => {
+            if (['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+            if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+            else if (e.key.toLowerCase() === 'g') toggleOverview();
+            else if (e.key.toLowerCase() === 'n') toggleNotes();
+            else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+            else if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop,.notes-drawer,.admin-drawer').forEach(x => x.classList.remove('open'));
+        });
+
+        /* =========================================================================
+           4. МОДАЛКИ ПОГЛИБЛЕННЯ (DEEP DIVE) ТА СИНХРОНІЗОВАНІ ТАЙМЕРИ
+           ========================================================================= */
+        const deepData = {
+            start: [
+                '🏛 Контекст запуску у Верхньодніпровську',
+                '<p>Молодіжна рада при виконавчому комітеті Верхньодніпровської міської ради розпочала інституційний цикл у березні 2026 року (установче засідання — 12.03.2026, затвердження складу — рішення виконкому № 85 від 18.03.2026; керівний контур: Павло Москаленко, Катерина Алмазова, Вікторія Жила).</p><p>Головне завдання цього етапу — перейти від стартового оформлення до регулярної проєктної роботи, прозорої звітності та реального голосу молоді.</p>'
+            ],
+            law: [
+                '⚖️ Правова рамка та регламент дорадчого органу',
+                '<p>Молодіжна рада діє як консультативно-дорадчий орган при виконавчому комітеті відповідно до Закону України «Про основні засади молодіжної політики» та Положення про МР.</p><p>Щоб рекомендації ради враховувалися, готуйте короткі обґрунтування з даними опитувань, чіткою пропозицією та прогнозом реалізації.</p>'
+            ],
+            burnout: [
+                '🔥 Профілактика вигорання та формалізму',
+                '<p>Команди вигорають, коли вся робота тримається на 1–2 людях, а засідання не дають відчутного результату.</p><p><strong>Правило:</strong> чіткі ролі, малі спринти з видимим результатом і вчасна ротація задач.</p>'
+            ],
+            grants: [
+                '💰 Ресурси та партнерства у громаді',
+                '<p>1. <strong>Місцевий бізнес:</strong> локації, поліграфія, призи, частування, стажування в обмін на згадки та партнерський статус.<br>2. <strong>Громадські та освітні партнерства:</strong> об’єднання ресурсів для спільних заходів.<br>3. <strong>Міні-гранти та проєктні конкурси:</strong> співфінансування конкретних молодіжних ініціатив.</p>'
+            ]
+        };
+        function openDeep(k) {
+            document.getElementById('deepTitle').textContent = deepData[k][0];
+            document.getElementById('deepBody').innerHTML = deepData[k][1];
+            document.getElementById('deepModal').classList.add('open');
+        }
+        function closeDeep() { document.getElementById('deepModal').classList.remove('open'); }
+
+        function computeElapsedSince(ts) {
+            return Math.max(0, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+        }
+        function getLiveGlobalSec() {
+            const base = Number(state.timerSync?.remainingSec ?? 5400);
+            if (!state.timerSync?.running) return Math.max(0, base);
+            return Math.max(0, base - computeElapsedSince(state.timerSync.updatedAt));
+        }
+        function renderGT() {
+            const gSec = getLiveGlobalSec();
+            document.getElementById('globalTimer').textContent =
+                `${String(Math.floor(gSec/3600)).padStart(2,'0')}:${String(Math.floor((gSec%3600)/60)).padStart(2,'0')}:${String(gSec%60).padStart(2,'0')}`;
+        }
+        function adminControlTimer(action) {
+            if (currentRole !== 'admin') return;
+            let rem = getLiveGlobalSec();
+            if (action === 'start') {
+                state.timerSync = { remainingSec: rem, running: true, updatedAt: Date.now() };
+            } else if (action === 'pause') {
+                state.timerSync = { remainingSec: rem, running: false, updatedAt: Date.now() };
+            } else if (action === 'add60') {
+                state.timerSync = { remainingSec: rem + 60, running: state.timerSync.running, updatedAt: Date.now() };
+            } else if (action === 'add300') {
+                state.timerSync = { remainingSec: rem + 300, running: state.timerSync.running, updatedAt: Date.now() };
+            } else if (action === 'reset') {
+                state.timerSync = { remainingSec: 5400, running: false, updatedAt: Date.now() };
+            }
+            save('timer');
+            renderGT();
+        }
+        function startGlobalTimer() {
+            if (currentRole !== 'admin') { toast('Керування таймером доступне у Панелі Адміна'); return; }
+            adminControlTimer('start');
+        }
+        function pauseGlobalTimer() {
+            if (currentRole !== 'admin') { toast('Керування таймером доступне у Панелі Адміна'); return; }
+            adminControlTimer('pause');
+        }
+        function resetGlobalTimer() {
+            if (currentRole !== 'admin') { toast('Керування таймером доступне у Панелі Адміна'); return; }
+            adminControlTimer('reset');
+        }
+
+        function getLiveWsSec() {
+            const base = Number(state.wsSync?.remainingSec ?? 900);
+            if (!state.wsSync?.running) return Math.max(0, base);
+            return Math.max(0, base - computeElapsedSince(state.wsSync.updatedAt));
+        }
+        function renderWT() {
+            const wsSec = getLiveWsSec();
+            document.getElementById('wsTimer').textContent =
+                `${String(Math.floor(wsSec/60)).padStart(2,'0')}:${String(wsSec%60).padStart(2,'0')}`;
+        }
+        function adminControlWs(action) {
+            if (currentRole !== 'admin') return;
+            let rem = getLiveWsSec();
+            if (action === 'start') {
+                state.wsSync = { remainingSec: rem, running: true, updatedAt: Date.now() };
+            } else if (action === 'pause') {
+                state.wsSync = { remainingSec: rem, running: false, updatedAt: Date.now() };
+            } else if (action === 'set900') {
+                state.wsSync = { remainingSec: 900, running: false, updatedAt: Date.now() };
+            } else if (action === 'set480') {
+                state.wsSync = { remainingSec: 480, running: false, updatedAt: Date.now() };
+            }
+            save('ws_timer');
+            renderWT();
+        }
+        function startWsTimer() {
+            if (currentRole !== 'admin') { toast('Таймером воркшопу керує Панель Адміна'); return; }
+            adminControlWs('start');
+        }
+        function pauseWsTimer() {
+            if (currentRole !== 'admin') { toast('Таймером воркшопу керує Панель Адміна'); return; }
+            adminControlWs('pause');
+        }
+        function setWsTime(s) {
+            if (currentRole !== 'admin') { toast('Таймером воркшопу керує Панель Адміна'); return; }
+            state.wsSync = { remainingSec: s, running: false, updatedAt: Date.now() };
+            save('ws_timer');
+            renderWT();
+        }
+
+        /* =========================================================================
+           5A. ТРЕНІНГОВИЙ ПРАКТИКУМ: ВПРАВИ, ДЕБАТИ ТА ПІТЧ ЗА 60 СЕК
+           ========================================================================= */
+        const TRAINING_DRILLS = [
+            {
+                timeLabel: '03:00',
+                sec: 180,
+                title: 'Швидкий брейнсторм «1 питання — 5 ідей»',
+                task: 'За 3 хвилини команда пропонує щонайменше 5 реальних дій для молоді Верхньодніпровська без критики.',
+                prompt: 'Запитання для групи: Який 1 крок вже цього місяця зробить роботу ради помітнішою для однолітків?'
+            },
+            {
+                timeLabel: '05:00',
+                sec: 300,
+                title: 'Партнерський пітч у трійках',
+                task: 'Розподіліть ролі: Спікер, Партнер (школа/бізнес/центр), Спостерігач. За 5 хв підготуйте та розіграйте коротку розмову.',
+                prompt: 'Фокус: Яку взаємну користь отримають обидві сторони від спільної події або ініціативи?'
+            },
+            {
+                timeLabel: '02:00',
+                sec: 120,
+                title: '«Стоп-кран» перед дедлайном',
+                task: 'За 2 хвилини перевірте обрану ініціативу: хто відповідальний, які є ризики і що може піти не так.',
+                prompt: 'Питання на перевірку: Яка 1 деталь здатна зірвати старт і як ми її страхуємо вже сьогодні?'
+            }
+        ];
+
+        function switchLabMode(mode, btnEl) {
+            ['drills', 'debates', 'pitch'].forEach(id => {
+                const pane = document.getElementById('labPane-' + id);
+                if (pane) pane.style.display = (id === mode) ? 'flex' : 'none';
+            });
+            document.querySelectorAll('#labModeTabs .tab-btn').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            renderTrainingLab();
+        }
+
+        function launchDrillTimer(sec, title) {
+            if (currentRole !== 'admin') {
+                toast('Запускати таймер вправ може Панель Адміна');
+                return;
+            }
+            state.wsSync = { remainingSec: sec, running: true, updatedAt: Date.now() };
+            save('ws_timer');
+            renderWT();
+            toast(`Запущено таймер вправи «${title}»`);
+        }
+
+        function saveDrillInsight() {
+            const inp = document.getElementById('drillInsightInput');
+            const txt = (inp?.value || '').trim();
+            if (!txt) { toast('Введіть висновок вправи'); return; }
+            state.drillInsights.unshift(`${txt} (слайд №${cur + 1})`);
+            inp.value = '';
+            save('drill_insight');
+            renderTrainingLab();
+            toast('Висновок додано до звіту!');
+        }
+
+        function updateDebateTopic(val) {
+            state.debate.topic = val;
+            save('debate_topic');
+        }
+
+        function addDebateArgument() {
+            const stanceEl = document.getElementById('debateStanceSelect');
+            const argEl = document.getElementById('debateArgInput');
+            const txt = (argEl?.value || '').trim();
+            if (!txt) { toast('Введіть аргумент для дебатів'); return; }
+            state.debate.items.push({ stance: stanceEl.value, text: txt });
+            argEl.value = '';
+            save('debate_arg');
+            renderTrainingLab();
+            toast('Аргумент додано!');
+        }
+
+        function removeDebateArgument(idx) {
+            state.debate.items.splice(idx, 1);
+            save('debate_arg');
+            renderTrainingLab();
+        }
+
+        function renderPitchPreview() {
+            const pInp = document.getElementById('pitchProblemInput');
+            const sInp = document.getElementById('pitchSolutionInput');
+            const ptInp = document.getElementById('pitchPartnerInput');
+            const aInp = document.getElementById('pitchAskInput');
+            if (pInp && document.activeElement !== pInp) pInp.value = state.pitch.problem || '';
+            if (sInp && document.activeElement !== sInp) sInp.value = state.pitch.solution || '';
+            if (ptInp && document.activeElement !== ptInp) ptInp.value = state.pitch.partner || '';
+            if (aInp && document.activeElement !== aInp) aInp.value = state.pitch.ask || '';
+
+            if (pInp) state.pitch.problem = pInp.value;
+            if (sInp) state.pitch.solution = sInp.value;
+            if (ptInp) state.pitch.partner = ptInp.value;
+            if (aInp) state.pitch.ask = aInp.value;
+
+            const text = [
+                `🎯 Проблема: ${state.pitch.problem || '—'}`,
+                `💡 Рішення: ${state.pitch.solution || '—'}`,
+                `🤝 Партнери: ${state.pitch.partner || '—'}`,
+                `📢 Запит: ${state.pitch.ask || '—'}`
+            ].join('\n');
+            const pre = document.getElementById('pitchPreviewText');
+            if (pre) pre.textContent = text;
+            save('pitch');
+        }
+
+        function copyPitchText() {
+            const pre = document.getElementById('pitchPreviewText');
+            if (!pre) return;
+            const ta = document.createElement('textarea');
+            ta.value = pre.textContent;
+            document.body.appendChild(ta); ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            toast('Пітч скопійовано!');
+        }
+
+        function sendPitchToWorkshop() {
+            const ideaTxt = (state.pitch.solution || '').trim() || 'Ініціатива з пітчу команди Верхньодніпровська';
+            state.ideas.push({ txt: ideaTxt, tag: 'Громада' });
+            save('ws_from_pitch');
+            renderWs();
+            toast('Ініціативу додано до воркшопу!');
+        }
+
+        function renderTrainingLab() {
+            const drillsGrid = document.getElementById('drillsCardsGrid');
+            if (drillsGrid) {
+                drillsGrid.innerHTML = TRAINING_DRILLS.map(d => `
+                    <div class="glass drill-card">
+                        <div>
+                            <span class="drill-badge">⏱ ${d.timeLabel}</span>
+                            <h4 style="margin:8px 0 6px;font-size:15px;">${d.title}</h4>
+                            <p style="margin:0 0 8px;font-size:12px;color:var(--text-muted);line-height:1.5;">${d.task}</p>
+                            <div style="font-size:12px;font-weight:700;color:var(--amber);">${d.prompt}</div>
+                        </div>
+                        <button class="btn-mini emerald" style="align-self:flex-start;padding:6px 12px;" onclick="launchDrillTimer(${d.sec}, '${d.title.replace(/'/g, '')}')">▶ Запустити ${d.timeLabel}</button>
+                    </div>`).join('');
+            }
+
+            const insightsBox = document.getElementById('drillInsightsList');
+            if (insightsBox) {
+                insightsBox.innerHTML = state.drillInsights.length
+                    ? state.drillInsights.map((ins, i) => `
+                        <div class="idea-card">
+                            <span style="font-size:12px;">💡 ${ins}</span>
+                            <button class="btn-mini" onclick="state.drillInsights.splice(${i},1);save();renderTrainingLab();">×</button>
+                        </div>`).join('')
+                    : '<div style="font-size:12px;color:var(--text-muted);">Додайте висновки команди після вправи.</div>';
+            }
+
+            const topicInp = document.getElementById('debateTopicInput');
+            if (topicInp && document.activeElement !== topicInp) topicInp.value = state.debate.topic || '';
+
+            const debGrid = document.getElementById('debateColumnsGrid');
+            if (debGrid) {
+                const cols = [
+                    { key: 'for', title: '✅ Позиція «ЗА»', badge: 'stance-for' },
+                    { key: 'against', title: '⛔ Ризики / «ПРОТИ»', badge: 'stance-against' },
+                    { key: 'mod', title: '⚖️ Синтез / Рішення', badge: 'stance-mod' }
+                ];
+                debGrid.innerHTML = cols.map(c => {
+                    const rows = state.debate.items
+                        .map((item, idx) => ({ ...item, idx }))
+                        .filter(item => item.stance === c.key);
+                    return `
+                        <div class="glass" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
+                            <div style="font-weight:800;font-size:13px;">${c.title}</div>
+                            ${rows.length ? rows.map(r => `
+                                <div class="idea-card" style="font-size:12px;">
+                                    <span>${r.text}</span>
+                                    <button class="btn-mini" onclick="removeDebateArgument(${r.idx})">×</button>
+                                </div>`).join('') : '<div style="font-size:12px;color:var(--text-muted);">Поки немає аргументів</div>'}
+                        </div>`;
+                }).join('');
+            }
+
+            renderPitchPreview();
+        }
+
+        /* =========================================================================
+           6. ОПИТУВАННЯ ГЛЯДАЧІВ ТА ІНСТРУМЕНТИ ПАНЕЛІ АДМІНА
+           ========================================================================= */
+        const TIMING_PRESETS = [
+            { label: '00:00 Старт (90 хв)', sec: 5400, slide: 0 },
+            { label: '00:15 Регламент (75 хв)', sec: 4500, slide: 3 },
+            { label: '00:40 Симулятор (50 хв)', sec: 3000, slide: 9 },
+            { label: '00:56 Воркшоп (34 хв)', sec: 2040, slide: 13 }
+        ];
+
+        function renderPollBox() {
+            document.getElementById('activePollQuestion').textContent = state.poll.question;
+            const totalVotes = state.poll.votes.reduce((a, b) => a + b, 0);
+            document.getElementById('pollOptionsContainer').innerHTML = state.poll.options.map((opt, i) => {
+                const v = state.poll.votes[i] || 0;
+                const pct = totalVotes ? Math.round((v / totalVotes) * 100) : 0;
+                const sel = viewerSelectedOption === i;
+                return `
+                    <button class="poll-option-btn ${sel ? 'selected' : ''}" onclick="voteInPoll(${i})">
+                        <span>${opt}</span>
+                        <span style="font-weight:900;color:var(--cyan);margin-left:8px;">${v} (${pct}%)</span>
+                    </button>`;
+            }).join('');
+            document.getElementById('viewerSentCount').textContent = `Надіслано відповідей: ${viewerSentCount}`;
+        }
+
+        function voteInPoll(optIndex) {
+            if (viewerSelectedOption !== null && viewerSelectedOption !== optIndex) {
+                state.poll.votes[viewerSelectedOption] = Math.max(0, (state.poll.votes[viewerSelectedOption] || 0) - 1);
+            }
+            if (viewerSelectedOption === optIndex) {
+                state.poll.votes[optIndex] = Math.max(0, (state.poll.votes[optIndex] || 0) - 1);
+                viewerSelectedOption = null;
+            } else {
+                state.poll.votes[optIndex] = (state.poll.votes[optIndex] || 0) + 1;
+                viewerSelectedOption = optIndex;
+                viewerSentCount++;
+            }
+            save('poll');
+            renderPollBox();
+            renderAdminPollStats();
+            toast('Голос зараховано!');
+        }
+
+        function submitViewerResponse() {
+            const noteEl = document.getElementById('viewerNoteInput');
+            const nameEl = document.getElementById('viewerNameInput');
+            const text = noteEl.value.trim();
+            if (!text) { toast('Введіть коротку думку або пропозицію'); return; }
+            const author = (nameEl.value.trim() || 'Учасник залу');
+            const chosenOpt = (viewerSelectedOption !== null) ? state.poll.options[viewerSelectedOption] : '';
+            const entry = {
+                author,
+                text,
+                option: chosenOpt,
+                slide: cur + 1,
+                time: new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' })
+            };
+            state.poll.responses.unshift(entry);
+            viewerSentCount++;
+            noteEl.value = '';
+            save('poll_response');
+            renderPollBox();
+            renderAdminPollStats();
+            const histEl = document.getElementById('viewerHistoryBox');
+            const div = document.createElement('div');
+            div.textContent = `✓ [${entry.time}] ${entry.author}: ${entry.text}`;
+            histEl.prepend(div);
+            toast('Відповідь надіслано у Панель Адміна!');
+        }
+
+        function renderAdminPollStats() {
+            const statsEl = document.getElementById('adminPollStats');
+            const listEl = document.getElementById('adminResponsesList');
+            const totalEl = document.getElementById('adminRespTotal');
+            if (!statsEl || !listEl || !totalEl) return;
+
+            const totalVotes = state.poll.votes.reduce((a, b) => a + b, 0);
+            statsEl.innerHTML = state.poll.options.map((opt, i) => {
+                const v = state.poll.votes[i] || 0;
+                const pct = totalVotes ? Math.round((v / totalVotes) * 100) : 0;
+                return `
+                    <div>
+                        <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+                            <span>${opt}</span><span>${v} (${pct}%)</span>
+                        </div>
+                        <div class="bar-track" style="height:7px;"><div class="bar-fill" style="width:${pct}%;"></div></div>
+                    </div>`;
+            }).join('');
+
+            totalEl.textContent = String(state.poll.responses.length);
+            listEl.innerHTML = state.poll.responses.length
+                ? state.poll.responses.map(r => `
+                    <div class="idea-card" style="flex-direction:column;align-items:flex-start;gap:3px;">
+                        <div style="font-size:11px;font-weight:800;color:var(--cyan);">${r.author} · Слайд №${r.slide} · ${r.time}${r.option ? ' · ' + r.option : ''}</div>
+                        <div style="font-size:12px;">${r.text}</div>
+                    </div>`).join('')
+                : '<div style="font-size:12px;color:var(--text-muted);">Поки що відповідей немає — глядачі можуть надіслати їх у блоці під слайдом або додайте демо-відповіді.</div>';
+        }
+
+        function applyPollPreset(presetId) {
+            const p = POLL_PRESETS[presetId];
+            if (!p) return;
+            state.poll.presetId = presetId;
+            state.poll.question = p.question;
+            state.poll.options = p.options.slice();
+            state.poll.votes = [0, 0, 0, 0];
+            viewerSelectedOption = null;
+            document.getElementById('customPollQuestionInput').value = p.question;
+            save('poll_preset');
+            renderPollBox();
+            renderAdminPollStats();
+        }
+        function updateCustomPollQuestion(val) {
+            state.poll.question = val.trim() || POLL_PRESETS.p1.question;
+            save('poll_question');
+            renderPollBox();
+        }
+        function addDemoViewerResponses() {
+            state.poll.votes = [
+                (state.poll.votes[0] || 0) + 4,
+                (state.poll.votes[1] || 0) + 3,
+                (state.poll.votes[2] || 0) + 5,
+                (state.poll.votes[3] || 0) + 3
+            ];
+            const demos = [
+                { author: 'Олена · Ліцей', text: 'Пропоную зробити опитування учнів і студентів Верхньодніпровська через QR-коди.', option: state.poll.options[0], slide: cur + 1, time: '12:20' },
+                { author: 'Максим · «Молодіжне вікно»', text: 'Поєднати кар’єрну зустріч із практичними порадами щодо першої роботи.', option: state.poll.options[1], slide: cur + 1, time: '12:21' }
+            ];
+            state.poll.responses = demos.concat(state.poll.responses);
+            save('demo_poll');
+            renderPollBox();
+            renderAdminPollStats();
+            toast('Додано демо-відповіді залу');
+        }
+        function clearPollResponses() {
+            state.poll.votes = [0, 0, 0, 0];
+            state.poll.responses = [];
+            viewerSelectedOption = null;
+            save('clear_poll');
+            renderPollBox();
+            renderAdminPollStats();
+        }
+
+        function toggleSlideVisibilityForViewer(slideIndex, isVisible) {
+            if (isVisible) {
+                state.hiddenSlides = state.hiddenSlides.filter(x => x !== slideIndex);
+            } else {
+                if (state.hiddenSlides.length >= slides.length - 1) {
+                    toast('Має залишатися хоча б один відкритий слайд');
+                    renderAdminSlidesVisibility();
+                    return;
+                }
+                if (!state.hiddenSlides.includes(slideIndex)) state.hiddenSlides.push(slideIndex);
+            }
+            save('slide_visibility');
+            updateUI();
+            renderAdminSlidesVisibility();
+        }
+        function showAllSlidesToViewers() {
+            state.hiddenSlides = [];
+            save('slide_visibility');
+            updateUI();
+            renderAdminSlidesVisibility();
+            toast('Усі 25 слайдів відкрито для глядачів');
+        }
+        function renderAdminSlidesVisibility() {
+            const box = document.getElementById('adminSlidesVisibilityList');
+            if (!box) return;
+            box.innerHTML = slides.map((s, i) => {
+                const visible = !state.hiddenSlides.includes(i);
+                return `
+                    <div class="slide-vis-row">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1;">
+                            <input type="checkbox" ${visible ? 'checked' : ''} onchange="toggleSlideVisibilityForViewer(${i}, this.checked)" style="accent-color:var(--emerald);">
+                            <span><strong>#${i + 1}</strong> ${s.dataset.title}</span>
+                        </label>
+                        <button class="btn-mini" onclick="goToSlide(${i})">Перейти</button>
+                    </div>`;
+            }).join('');
+        }
+
+        function saveNewAdminPin() {
+            const pin = document.getElementById('newAdminPinInput').value.trim();
+            if (pin.length < 4) { toast('PIN-код має містити щонайменше 4 символи'); return; }
+            state.adminPin = pin;
+            document.getElementById('newAdminPinInput').value = '';
+            save('pin');
+            toast('Новий PIN-код збережено');
+        }
+
+        function renderAdminDrawer() {
+            const followCb = document.getElementById('followLeaderCheckbox');
+            if (followCb) followCb.checked = !!state.followLeader;
+            const annInp = document.getElementById('adminAnnouncementInput');
+            if (annInp && document.activeElement !== annInp) annInp.value = state.announcement || '';
+            const pollInp = document.getElementById('customPollQuestionInput');
+            if (pollInp && document.activeElement !== pollInp) pollInp.value = state.poll.question || '';
+            const noteEd = document.getElementById('adminSlideNoteEditor');
+            if (noteEd && document.activeElement !== noteEd) noteEd.value = getSlideNote(cur);
+
+            const presetsBox = document.getElementById('timingPresetsBox');
+            if (presetsBox) {
+                presetsBox.innerHTML = TIMING_PRESETS.map(p => `
+                    <button class="btn-mini" style="padding:7px 9px;text-align:left;" onclick="state.timerSync={remainingSec:${p.sec},running:false,updatedAt:Date.now()};goToSlide(${p.slide});save('preset');renderGT();">${p.label}</button>
+                `).join('');
+            }
+            renderAdminSlidesVisibility();
+            renderAdminPollStats();
+        }
+
+        /* =========================================================================
+           6. ІНТЕРАКТИВНІ ВІДЖЕТИ СЛАЙДІВ (2–25)
+           ========================================================================= */
+        // Слайд 2: Барометр енергії
+        const eEmojis = ['🪫','🙂','😃','🔥','🚀'];
+        function renderEnergy() {
+            const total = state.energy.reduce((a,b)=>a+b,0);
+            const sum = state.energy.reduce((a,b,i)=>a+b*(i+1),0);
+            const avg = total ? (sum/total).toFixed(1) : '0.0';
+            document.getElementById('energyTotal').textContent = total;
+            document.getElementById('energyAvg').textContent = avg;
+            document.getElementById('energyBar').style.width = `${(Number(avg)/5)*100}%`;
+            document.getElementById('energyEmoji').textContent = eEmojis[Math.max(0, Math.round(Number(avg))-1)] || '⚡';
+            document.getElementById('energyGrid').innerHTML = eEmojis.map((em,i)=>`
+                <div class="glass" style="padding:18px;text-align:center;cursor:pointer;" onclick="state.energy[${i}]++;save();renderEnergy();">
+                    <div style="font-size:32px;">${em}</div>
+                    <div style="font-weight:900;margin:6px 0;">${i+1} бал</div>
+                    <div style="color:var(--cyan);font-size:20px;font-weight:900;">${state.energy[i]}</div>
+                </div>`).join('');
+        }
+
+        // Слайд 3: Вікторина «Правда / Міф»
+        const quizzes = [
+            { q:'Молодіжна рада може подавати пропозиції до місцевих програм і рішень виконкому', a:true, e:'Правда! Це ключова функція консультативно-дорадчого органу.' },
+            { q:'Без великого гранту чи бюджету молодіжна рада не здатна запустити корисну ініціативу', a:false, e:'Міф! Опитування, зустрічі, партнерства з бізнесом і школами запускаються без великих витрат.' },
+            { q:'Головний показник роботи ради — кількість проведених засідань і фотографій', a:false, e:'Міф! Важливіші ухвалені рішення, залучена молодь і реальні зміни в громаді.' },
+            { q:'Синхронізація ради з Молодіжним центром і «Молодіжним вікном» підсилює результат', a:true, e:'Правда! Кожен напрям підсилює інший, якщо чітко розмежовані ролі.' }
+        ];
+        function renderQuiz() {
+            document.getElementById('quizGrid').innerHTML = quizzes.map((it,i)=>{
+                const ans = state.quiz[i];
+                return `
+                    <div class="glass" style="padding:15px;display:flex;flex-direction:column;gap:9px;">
+                        <div style="font-weight:800;font-size:13px;">${i+1}. ${it.q}</div>
+                        <div style="display:flex;gap:8px;">
+                            <button class="quiz-btn ${ans!==undefined&&it.a?'correct':''}" onclick="state.quiz[${i}]=true;save();renderQuiz();">✓ Правда</button>
+                            <button class="quiz-btn ${ans!==undefined&&!it.a?'correct':''}" onclick="state.quiz[${i}]=false;save();renderQuiz();">✕ Міф</button>
+                        </div>
+                        ${ans!==undefined?`<div style="font-size:12px;color:var(--text-muted);">${ans===it.a?'✅ ':'⚠️ '}${it.e}</div>`:''}
+                    </div>`;
+            }).join('');
+        }
+
+        // Слайд 6: Мапа стейкхолдерів Верхньодніпровська
+        const stakes = [
+            ['🏛','Влада / Виконком','Ухвалення рішень і підтримка програм. Перший крок: коротка записка з фактами опитування та чіткою пропозицією.'],
+            ['🎓','Освіта та школи','Школярі, ліцеї, коледжі, учнівське самоврядування. Перший крок: спільний формат опитувань та амбасадори у закладах.'],
+            ['☕','Бізнес громади','Ресурси, локації, стажування, призи. Перший крок: прозора пропозиція взаємовигідного партнерства.'],
+            ['🧭','Молодь (NEET/студенти)','Кар’єрний розвиток, зайнятість, простір для дій. Перший крок: «Молодіжне вікно» + практичні зустрічі за запитом молоді.'],
+            ['🤝','Сусідні громади','Обмін досвідом і спільні проєкти. Перший крок: горизонтальний контакт з активними молодіжними радами та центрами.']
+        ];
+        let stIdx = 0;
+        function renderStakes() {
+            document.getElementById('stakeGrid').innerHTML = stakes.map((s,i)=>`
+                <div class="glass stake-card ${i===stIdx?'active':''}" onclick="stIdx=${i};renderStakes();">
+                    <div style="font-size:26px;">${s[0]}</div>
+                    <div style="font-weight:800;font-size:12px;margin-top:6px;">${s[1]}</div>
+                </div>`).join('');
+            document.getElementById('stakeDetail').innerHTML = `
+                <h3 style="margin:0 0 6px;">${stakes[stIdx][0]} ${stakes[stIdx][1]}</h3>
+                <p style="margin:0;color:var(--text-muted);font-size:15px;line-height:1.55;">${stakes[stIdx][2]}</p>`;
+        }
+
+        // Слайд 7: Радарна діаграма на Canvas
+        const rLabels = ['Вплив','Комунікація','Команда','Проєкти','Партнерства','Системність'];
+        function renderRadarSliders() {
+            document.getElementById('radarSliders').innerHTML = rLabels.map((l,i)=>`
+                <div style="margin-bottom:10px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
+                        <span>${l}</span><span id="rv-${i}" style="color:var(--cyan);">${state.radar[i]}/10</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="${state.radar[i]}" oninput="state.radar[${i}]=Number(this.value);document.getElementById('rv-${i}').textContent=this.value+'/10';save();drawRadar();">
+                </div>`).join('');
+            drawRadar();
+        }
+        function drawRadar() {
+            const c = document.getElementById('radarCanvas'); if (!c) return;
+            const s = 320, dpr = window.devicePixelRatio || 1;
+            c.width = s * dpr; c.height = s * dpr;
+            const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+            const cx = s/2, cy = s/2, R = 98, n = 6, dark = document.documentElement.classList.contains('dark');
+            ctx.clearRect(0, 0, s, s);
+            ctx.strokeStyle = dark ? 'rgba(255,255,255,0.16)' : 'rgba(15,23,42,0.16)';
+            for (let lv = 2; lv <= 10; lv += 2) {
+                ctx.beginPath();
+                for (let i = 0; i < n; i++) {
+                    const a = Math.PI * 2 * i / n - Math.PI / 2;
+                    const x = cx + Math.cos(a) * R * lv / 10, y = cy + Math.sin(a) * R * lv / 10;
+                    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+                }
+                ctx.closePath(); ctx.stroke();
+            }
+            ctx.font = '700 11px sans-serif'; ctx.textAlign = 'center';
+            for (let i = 0; i < n; i++) {
+                const a = Math.PI * 2 * i / n - Math.PI / 2;
+                ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); ctx.stroke();
+                ctx.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+                ctx.fillText(rLabels[i], cx + Math.cos(a) * (R + 30), cy + Math.sin(a) * (R + 20));
+            }
+            ctx.beginPath();
+            for (let i = 0; i < n; i++) {
+                const a = Math.PI * 2 * i / n - Math.PI / 2, r = R * state.radar[i] / 10;
+                i ? ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r) : ctx.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+            }
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(34,211,238,0.22)'; ctx.fill();
+            ctx.strokeStyle = '#22d3ee'; ctx.lineWidth = 2.5; ctx.stroke();
+            const avg = (state.radar.reduce((a,b)=>a+b,0)/n).toFixed(1);
+            const minI = state.radar.indexOf(Math.min(...state.radar));
+            document.getElementById('radarAvg').textContent = avg;
+            document.getElementById('radarDiag').innerHTML = `Фокус першого кроку: <strong style="color:var(--amber);">${rLabels[minI]}</strong>`;
+        }
+
+        // Слайд 8: «Парламент vs Проєктна лабораторія»
+        const cmp = {
+            'Формат засідань':['Довгі формальні зібрання з читанням звітів','Короткі робочі сесії за аджендою з конкретними рішеннями'],
+            'Підхід до проблем':['Констатація скарг «нічого не працює»','Перевірка запиту молоді, пілот і вимірний результат'],
+            'Роль учасників':['Пасивна присутність або перевантаження 1–2 людей','Чіткі ролі, малі робочі групи та спільна відповідальність'],
+            'Комунікація':['Рідкі сухі оголошення','Регулярні зрозумілі звіти, опитування та живий діалог']
+        };
+        let cTab = 'Формат засідань';
+        function renderCmp() {
+            document.getElementById('compareTabs').innerHTML = Object.keys(cmp).map(k=>`
+                <button class="tab-btn ${k===cTab?'active':''}" onclick="cTab='${k}';renderCmp();">${k}</button>`).join('');
+            document.getElementById('compareContent').innerHTML = `
+                <div class="glass" style="padding:20px;border-top:4px solid var(--rose);">
+                    <div style="font-size:11px;font-weight:900;color:var(--rose);">🏛 ПАРЛАМЕНТСЬКИЙ ФОРМАЛІЗМ</div>
+                    <p style="font-size:17px;margin-top:8px;">${cmp[cTab][0]}</p>
+                </div>
+                <div class="glass" style="padding:20px;border-top:4px solid var(--emerald);">
+                    <div style="font-size:11px;font-weight:900;color:var(--emerald);">🧪 ПРОЄКТНА ЛАБОРАТОРІЯ</div>
+                    <p style="font-size:17px;margin-top:8px;">${cmp[cTab][1]}</p>
+                </div>`;
+        }
+
+        // Слайд 9: 3D Фліп-картки пасток вигорання
+        const flips = [
+            ['Імітація активності','Багато зустрічей без реального виходу в громаду.','Антидот: міряти успіх діями та змінами, а не кількістю нарад.'],
+            ['Один «герой» на все','Лідер тягне задачі сам і швидко виснажується.','Антидот: делегування по ролях і короткі спільні спринти.'],
+            ['Паперовий формалізм','Протоколи й процедури важливіші за зміст.','Антидот: лаконічні рішення з власником і строком виконання.'],
+            ['Страх критики й хейту','Негативні коментарі зупиняють публічність.','Антидот: відкриті цифри, спокійні відповіді та фокус на дії.'],
+            ['Очікування ідеальних умов','Чекаємо бюджет чи ідеальний момент місяцями.','Антидот: малі пілоти з партнерами вже цього місяця.'],
+            ['Втрата новачків','Нові члени ради не розуміють, з чого почати.','Антидот: просте стартове завдання та менторство в команді.']
+        ];
+        document.getElementById('flipGrid').innerHTML = flips.map(f=>`
+            <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+                <div class="flip-inner">
+                    <div class="flip-face flip-front">
+                        <span style="font-size:10px;font-weight:900;color:var(--rose);">⚠ ПАСТКА</span>
+                        <h4 style="margin:6px 0;">${f[0]}</h4>
+                        <p style="margin:0;font-size:12px;color:var(--text-muted);">${f[1]}</p>
+                    </div>
+                    <div class="flip-face flip-back">
+                        <span style="font-size:10px;font-weight:900;color:var(--emerald);">✅ АНТИДОТ</span>
+                        <h4 style="margin:6px 0;">${f[0]}</h4>
+                        <p style="margin:0;font-size:12px;">${f[2]}</p>
+                    </div>
+                </div>
+            </div>`).join('');
+
+        // Слайд 10: Симулятор засідання
+        const simCases = [
+            { id:'c1', t:'1. Запит на розвиток простору для молоді', o:[
+                ['Публічний ультиматум без даних',-15,+10,0],
+                ['Опитування молоді + пропозиція з партнерами',+20,+20,+10],
+                ['Відкласти питання до наступного півріччя',0,-15,-5]
+            ]},
+            { id:'c2', t:'2. Підтримка молоді в кар’єрі та першому досвіді', o:[
+                ['Провести подію «для своїх» без анонсу',0,-10,-5],
+                ['Спільний практикум із «Молодіжним вікном» і бізнесом',+15,+25,+15],
+                ['Обмежитися репостом вакансій',+5,+5,0]
+            ]},
+            { id:'c3', t:'3. Організація ініціативи у громаді', o:[
+                ['Взяти всі задачі на двох учасників',0,+10,-20],
+                ['Розподілити ролі + залучити школи й волонтерів',+15,+20,+15],
+                ['Скасувати через брак коштів',-10,-15,0]
+            ]}
+        ];
+        function renderSim() {
+            document.getElementById('simGovV').textContent = state.sim.gov + '%';
+            document.getElementById('simGovB').style.width = state.sim.gov + '%';
+            document.getElementById('simYouthV').textContent = state.sim.youth + '%';
+            document.getElementById('simYouthB').style.width = state.sim.youth + '%';
+            document.getElementById('simEnergyV').textContent = state.sim.energy + '%';
+            document.getElementById('simEnergyB').style.width = state.sim.energy + '%';
+            document.getElementById('simGrid').innerHTML = simCases.map(c=>`
+                <div class="glass" style="padding:14px;display:flex;flex-direction:column;gap:8px;">
+                    <h4 style="margin:0;">${c.t}</h4>
+                    ${c.o.map((o,i)=>`
+                        <button class="icon-btn" style="justify-content:flex-start;text-align:left;${state.sim.done[c.id]===i?'border-color:var(--emerald);background:rgba(16,185,129,0.2);':''}" onclick="pickSim('${c.id}',${i},${o[1]},${o[2]},${o[3]})">${o[0]}</button>`).join('')}
+                </div>`).join('');
+        }
+        function pickSim(id,i,g,y,e) {
+            if (state.sim.done[id] !== undefined) return;
+            state.sim.done[id] = i;
+            state.sim.gov = Math.max(0, Math.min(100, state.sim.gov + g));
+            state.sim.youth = Math.max(0, Math.min(100, state.sim.youth + y));
+            state.sim.energy = Math.max(0, Math.min(100, state.sim.energy + e));
+            save(); renderSim(); toast('Рішення ухвалено!');
+        }
+        function resetSim() { state.sim = { gov:50, youth:50, energy:50, done:{} }; save(); renderSim(); }
+
+        // Слайд 11: Конструктор ролей і комітетів
+        const rolesList = [
+            ['coord','👑 Координація та порядок денний'],
+            ['sec','📋 Протоколи, регламент і контроль строків'],
+            ['comm','📱 Комунікації, соцмережі та звіти'],
+            ['proj','🚀 Проєктна група та ініціативи'],
+            ['part','🤝 Партнерства (школи, бізнес, громада)'],
+            ['analyt','📊 Аналітика, опитування та пропозиції']
+        ];
+        document.getElementById('rolesGrid').innerHTML = rolesList.map(r=>`
+            <div class="glass" style="padding:15px;display:flex;flex-direction:column;gap:8px;">
+                <strong style="font-size:13px;">${r[1]}</strong>
+                <input class="field" placeholder="Відповідальний / комітет..." value="${state.roles[r[0]]||''}" oninput="state.roles['${r[0]}']=this.value;save();">
+            </div>`).join('');
+
+        // Слайд 14: Воркшоп «Виклики Верхньодніпровська»
+        function renderWs() {
+            document.getElementById('wsList').innerHTML = state.ideas.map((it,i)=>`
+                <div class="glass idea-card">
+                    <div><span class="tag-badge">${it.tag}</span> <span style="margin-left:6px;">${it.txt}</span></div>
+                    <button class="btn-mini" onclick="state.ideas.splice(${i},1);save();renderWs();">×</button>
+                </div>`).join('');
+        }
+        function addWsIdea() {
+            const inp = document.getElementById('wsInput'), v = inp.value.trim();
+            if (!v) return;
+            state.ideas.push({ txt:v, tag:document.getElementById('wsTag').value });
+            inp.value = ''; save(); renderWs(); toast('Ідею додано до воркшопу!');
+        }
+
+        // Слайд 15: Матриця пріоритетів
+        const qMeta = [
+            ['q1','⚡ Швидкі перемоги','var(--emerald)'],
+            ['q2','🚀 Стратегічні проєкти','var(--indigo)'],
+            ['q3','🔁 Заповнювачі','var(--amber)'],
+            ['q4','🧊 Відкласти','var(--text-muted)']
+        ];
+        function renderMx() {
+            document.getElementById('mxGrid').innerHTML = qMeta.map(q=>`
+                <div class="glass" style="padding:14px;border-top:4px solid ${q[2]};">
+                    <h4 style="margin:0 0 8px;">${q[1]}</h4>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                        ${(state.matrix[q[0]]||[]).map((t,i)=>`
+                            <div class="idea-card">
+                                <span>${t}</span>
+                                <div style="display:flex;gap:4px;">
+                                    <button class="btn-mini" title="У швидкі перемоги" onclick="moveMx('${q[0]}',${i},'q1')">⚡</button>
+                                    <button class="btn-mini" onclick="state.matrix['${q[0]}'].splice(${i},1);save();renderMx();">×</button>
+                                </div>
+                            </div>`).join('')}
+                    </div>
+                </div>`).join('');
+        }
+        function addMxItem() {
+            const inp = document.getElementById('mxInput'), v = inp.value.trim();
+            if (!v) return;
+            state.matrix[document.getElementById('mxQuad').value].push(v);
+            inp.value = ''; save(); renderMx();
+        }
+        function moveMx(from,idx,to) {
+            if (from === to) return;
+            const [item] = state.matrix[from].splice(idx,1);
+            state.matrix[to].push(item);
+            save(); renderMx();
+        }
+
+        // Слайд 17: Калькулятор міні-бюджету
+        const bFields = [
+            ['loc','Локація / оренда'],
+            ['mat','Матеріали для події'],
+            ['promo','Друк / анонсування'],
+            ['coffee','Кава-брейк / вода'],
+            ['res','Резерв (10–15%)'],
+            ['spon','Партнери / грант']
+        ];
+        function renderBudget() {
+            document.getElementById('budgetInputs').innerHTML = bFields.map(f=>`
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <label style="font-size:13px;font-weight:700;">${f[1]} (грн)</label>
+                    <input type="number" min="0" class="field" style="width:130px;" value="${state.budget[f[0]]}" oninput="state.budget['${f[0]}']=Number(this.value)||0;save();calcBudget();">
+                </div>`).join('');
+            calcBudget();
+        }
+        function calcBudget() {
+            const b = state.budget, total = b.loc + b.mat + b.promo + b.coffee + b.res;
+            const need = Math.max(0, total - b.spon);
+            document.getElementById('bTotal').textContent = total + ' грн';
+            document.getElementById('bSpon').textContent = b.spon + ' грн';
+            document.getElementById('bNeed').textContent = need + ' грн';
+            document.getElementById('bBar').style.width = total ? Math.min(100, Math.round(b.spon/total*100)) + '%' : '0%';
+        }
+
+        // Слайд 18: Генератор поста у 3 тонах
+        function buildPost() {
+            const topic = document.getElementById('postTopic').value;
+            const tone = document.getElementById('postTone').value;
+            const title = document.getElementById('postTitle').value;
+            let txt = '';
+            if (tone === 'official') {
+                txt = `Інформуємо про подію: «${title}».\n\nМолодіжна рада при виконкомі Верхньодніпровської міської ради запрошує молодь громади на ${topic}.\n\nДеталі та реєстрація — у повідомленнях ради.`;
+            } else if (tone === 'drive') {
+                txt = `🚀 Верхньодніпровськ, перезавантажуємось разом!\n\nЗапрошуємо на ${topic} у межах «${title}». Жива розмова, практика і реальні кроки для нашої громади.\n\nПиши «+» у коментарях, якщо йдеш! 🔥`;
+            } else {
+                txt = `Коли хочеться не просто скролити стрічку, а щось змінити у Верхньодніпровську 😎\n\nЙдемо на ${topic} — «${title}». Без зайвого пафосу, зате по ділу. Став «+», щоб не пропустити!`;
+            }
+            document.getElementById('postPreview').textContent = txt;
+        }
+        function copyPost() {
+            const ta = document.createElement('textarea');
+            ta.value = document.getElementById('postPreview').textContent;
+            document.body.appendChild(ta); ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            toast('Пост скопійовано у буфер обміну!');
+        }
+
+        // Слайд 19: Робота з критикою та хейтом
+        const hates = [
+            ['«Навіщо ця рада, все одно нічого не зміниться»','«Не подобається — не дивіться!»','«Розуміємо скепсис — довіру будуємо справами. Ось що вже плануємо зробити та як можна долучитися до обговорення.»'],
+            ['«Краще б гроші витратили на інше»','«Це не вашої справи»','«Цей крок запускаємо без бюджетних витрат — за підтримки партнерів і волонтерів, а запити громади враховуємо в роботі.»'],
+            ['«Про цей захід ніхто не знав»','«Треба було слідкувати за новинами»','«Дякуємо за зауваження — це сигнал покращити анонсування через школи, молодіжний простір і локальні канали.»']
+        ];
+        document.getElementById('hateGrid').innerHTML = hates.map(h=>`
+            <div class="glass" style="padding:15px;display:flex;flex-direction:column;gap:8px;">
+                <div style="font-weight:800;font-size:13px;">💬 ${h[0]}</div>
+                <div style="font-size:12px;color:var(--rose);">✕ Конфліктна реакція: ${h[1]}</div>
+                <div style="font-size:12px;color:var(--emerald);">✓ Конструктивна відповідь: ${h[2]}</div>
+            </div>`).join('');
+
+        // Слайд 20: Цифровий стек
+        const stacks = {
+            'Telegram-гілки':'Один робочий чат із закріпленими темами (#Засідання, #Проєкти, #SMM, #Партнери, #Опитування) — важливі матеріали не губляться серед поточних повідомлень.',
+            'Документи і таблиці':'Єдина папка зі спільними шаблонами: протоколи рішень, база партнерів, кошториси та результати опитувань молоді.',
+            'Дошка задач':'Простий трекер («Ідеї / Черга» → «В роботі» → «Готово»), де кожна задача має власника і дедлайн.',
+            'Єдиний календар':'Спільний календар подій, засідань і дедлайнів, узгоджений із планами Молодіжного центру та партнерів.'
+        };
+        let stKey = 'Telegram-гілки';
+        function renderStack() {
+            document.getElementById('stackTabs').innerHTML = Object.keys(stacks).map(k=>`
+                <button class="tab-btn ${k===stKey?'active':''}" onclick="stKey='${k}';renderStack();">${k}</button>`).join('');
+            document.getElementById('stackContent').innerHTML = `
+                <h3 style="margin:0 0 8px;">${stKey}</h3>
+                <p style="margin:0;font-size:16px;color:var(--text-muted);line-height:1.55;">${stacks[stKey]}</p>`;
+        }
+
+        // Слайд 21: Антикризовий протокол
+        const crisisItems = [
+            '1. Зупинити ескалацію та перевірити факти: що саме зірвалося, який строк і хто залучений.',
+            '2. Перерозподілити критичні задачі або скоригувати формат без втрати ключової мети.',
+            '3. Прокомунікувати зміни чесно й вчасно з партнерами та учасниками.',
+            '4. Після вирішення провести 15-хвилинний розбір: який запобіжник додаємо в регламент.'
+        ];
+        function renderCrisis() {
+            document.getElementById('crisisGrid').innerHTML = crisisItems.map((t,i)=>`
+                <label class="glass" style="padding:16px;display:flex;gap:10px;align-items:center;cursor:pointer;">
+                    <input type="checkbox" ${state.crisis[i]?'checked':''} onchange="state.crisis[${i}]=this.checked;save();renderCrisis();" style="accent-color:var(--amber);width:18px;height:18px;">
+                    <span style="font-size:13px;font-weight:700;">${t}</span>
+                </label>`).join('');
+        }
+
+        // Слайд 22: Глосарій з живим пошуком
+        const glossData = [
+            ['Адвокація','Обґрунтоване просування інтересів та рішень на користь молоді громади перед органами влади й партнерами.'],
+            ['Партисипація','Реальна залученість молоді до ухвалення рішень і формування політик у громаді.'],
+            ['Стейкхолдер','Будь-яка сторона (влада, школа, бізнес, молодь, партнери), яка впливає на ініціативу або зазнає її впливу.'],
+            ['Таймбоксинг','Обмеження часу на конкретну задачу чи виступ, щоб зустрічі та спринти залишалися динамічними.'],
+            ['Дедлайн','Конкретний узгоджений строк завершення задачі або етапу роботи.'],
+            ['Пілотний проєкт','Невеликий тестовий запуск ініціативи для перевірки формату перед масштабуванням.']
+        ];
+        function renderGloss() {
+            const q = (document.getElementById('glossSearch')?.value || '').toLowerCase();
+            document.getElementById('glossGrid').innerHTML = glossData
+                .filter(g => (g[0] + g[1]).toLowerCase().includes(q))
+                .map(g => `<div class="glass" style="padding:14px;"><strong>${g[0]}</strong><p style="margin:6px 0 0;font-size:12px;color:var(--text-muted);">${g[1]}</p></div>`)
+                .join('');
+        }
+
+        // Слайд 24: Фінальний чекліст готовності з конфетті
+        const chkItems = [
+            'Розподілили ролі та робочі напрями всередині команди ради',
+            'Узгодили формат взаємодії з Молодіжним центром і «Молодіжним вікном»',
+            'Підготували коротке опитування «Пульс молоді Верхньодніпровська»',
+            'Обрали щонайменше 2 «швидкі перемоги» з відповідальними і строками',
+            'Налаштували єдиний календар, протоколи та робочі чати',
+            'Визначили дату наступної робочої зустрічі після тренінгу'
+        ];
+        function renderChk() {
+            const done = state.checks.filter(Boolean).length;
+            const pct = Math.round(done / chkItems.length * 100);
+            document.getElementById('chkPct').textContent = pct + '%';
+            document.getElementById('chkBar').style.width = pct + '%';
+            document.getElementById('chkGrid').innerHTML = chkItems.map((t,i)=>`
+                <label class="glass" style="padding:14px;display:flex;gap:10px;align-items:center;cursor:pointer;">
+                    <input type="checkbox" ${state.checks[i]?'checked':''} onchange="state.checks[${i}]=this.checked;save();renderChk();if(state.checks.every(Boolean))fireConfetti();" style="accent-color:var(--emerald);width:18px;height:18px;">
+                    <span style="font-size:13px;font-weight:700;${state.checks[i]?'text-decoration:line-through;opacity:0.6;':''}">${t}</span>
+                </label>`).join('');
+            updateSummary();
+        }
+
+        /* =========================================================================
+           7. ПІДСУМКИ, ЕКСПОРТ .TXT / .JSON, КОНФЕТТІ ТА ІНІЦІАЛІЗАЦІЯ
+           ========================================================================= */
+        function updateSummary() {
+            document.getElementById('sumRadar').textContent = (state.radar.reduce((a,b)=>a+b,0)/6).toFixed(1);
+            document.getElementById('sumRoles').textContent = Object.values(state.roles).filter(v=>v&&v.trim()).length + '/6';
+            document.getElementById('sumIdeas').textContent = state.ideas.length;
+            document.getElementById('sumChk').textContent = Math.round(state.checks.filter(Boolean).length / chkItems.length * 100) + '%';
+        }
+        function exportReport() {
+            const b = state.budget, total = b.loc + b.mat + b.promo + b.coffee + b.res;
+            const lines = [
+                'ЗВІТ ТРЕНІНГУ: МОЛОДІЖНА РАДА: ПЕРЕЗАВАНТАЖЕННЯ (м. Верхньодніпровськ)',
+                'Формат: 25 слайдів · 90 хвилин (00:00–01:30) · Панель Адміна та Режим Глядача',
+                `Середній бал «Колеса ефективності»: ${(state.radar.reduce((a,b)=>a+b,0)/6).toFixed(1)} / 10`,
+                `Оцінки напрямів: ${rLabels.map((l,i)=>l+':'+state.radar[i]).join(', ')}`,
+                '',
+                'РОЛІ ТА КОМІТЕТИ:',
+                ...rolesList.map(r=>`- ${r[1]}: ${state.roles[r[0]]||'не вказано'}`),
+                '',
+                'ІДЕЇ ВОРКШОПУ «ВИКЛИКИ ВЕРХНЬОДНІПРОВСЬКА»:',
+                ...state.ideas.map(i=>`- [${i.tag}] ${i.txt}`),
+                '',
+                'ВИСНОВКИ ТРЕНІНГОВИХ ВПРАВ:',
+                ...(state.drillInsights.length ? state.drillInsights.map(ins=>`- ${ins}`) : ['- висновків ще не додано']),
+                '',
+                `ДЕБАТИ — ТЕЗА: ${state.debate.topic}`,
+                ...state.debate.items.map(d=>`- [${d.stance.toUpperCase()}] ${d.text}`),
+                '',
+                'ПІТЧ ЗА 60 СЕКУНД:',
+                `- Проблема: ${state.pitch.problem || '—'}`,
+                `- Рішення: ${state.pitch.solution || '—'}`,
+                `- Партнери: ${state.pitch.partner || '—'}`,
+                `- Запит: ${state.pitch.ask || '—'}`,
+                '',
+                'МАТРИЦЯ ПРІОРИТЕТІВ:',
+                ...qMeta.map(q=>`${q[1]}: ${(state.matrix[q[0]]||[]).join('; ')||'—'}`),
+                '',
+                `МІНІ-БЮДЖЕТ: Витрати ${total} грн | Партнери/грант ${b.spon} грн | Потрібно знайти ${Math.max(0,total-b.spon)} грн`,
+                '',
+                `ОПИТУВАННЯ ЗАЛУ: ${state.poll.question}`,
+                ...state.poll.options.map((o,i)=>`- ${o}: ${state.poll.votes[i]||0} голосів`),
+                '',
+                'ВІДПОВІДІ ГЛЯДАЧІВ:',
+                ...(state.poll.responses.length ? state.poll.responses.map(r=>`- [${r.time}] ${r.author} (слайд №${r.slide}): ${r.text}`) : ['- відповідей ще не було']),
+                '',
+                'ФІНАЛЬНИЙ ЧЕКЛІСТ:',
+                ...chkItems.map((t,i)=>`${state.checks[i]?'[x]':'[ ]'} ${t}`)
+            ];
+            const blob = new Blob([lines.join('\n')], { type:'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'MR_Verkhnodniprovsk_Reboot_25Slides_Report.txt';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            toast('Повний звіт (.txt) завантажено!');
+        }
+        function exportJsonReport() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                community: 'Верхньодніпровська міська рада — Молодіжна рада',
+                radarAvg: Number((state.radar.reduce((a,b)=>a+b,0)/6).toFixed(1)),
+                roles: state.roles,
+                ideas: state.ideas,
+                matrix: state.matrix,
+                budget: state.budget,
+                poll: state.poll,
+                checks: state.checks
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type:'application/json;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'MR_Verkhnodniprovsk_Session_25Slides.json';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            toast('Сесію експортовано у JSON!');
+        }
+        function fireConfetti() {
+            const layer = document.getElementById('confettiLayer');
+            const cols = ['#6366f1','#22d3ee','#f59e0b','#10b981','#f43f5e','#a855f7'];
+            for (let i = 0; i < 75; i++) {
+                const el = document.createElement('div');
+                el.className = 'cf-piece';
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.background = cols[i % cols.length];
+                el.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+                layer.appendChild(el);
+                setTimeout(() => el.remove(), 4200);
+            }
+        }
+        function resetAll() {
+            localStorage.removeItem(STORAGE_KEY);
+            if (bc) bc.postMessage({ type: 'STATE_SYNC', reason: 'reset', ts: Date.now() });
+            location.reload();
+        }
+
+        window.addEventListener('load', () => {
+            document.getElementById('dots').innerHTML = slides.map((_,i)=>
+                `<button class="dot ${i===0?'active':''}" onclick="goToSlide(${i})" title="Слайд ${i+1}"></button>`).join('');
+            renderGT(); renderWT(); renderEnergy(); renderQuiz(); renderStakes();
+            renderRadarSliders(); renderCmp(); renderSim(); renderWs(); renderMx();
+            renderBudget(); buildPost(); renderStack(); renderCrisis(); renderGloss();
+            renderChk(); renderAnnouncement(); renderPollBox(); renderTrainingLab();
+            setRole(resolveInitialRole(), false);
+        });
+    </script>
+</body>
+</html>
